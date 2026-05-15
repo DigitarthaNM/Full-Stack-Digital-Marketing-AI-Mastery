@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>180-Day Digital Marketing + AI Mastery Curriculum</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d0f;
+  --surface: #141417;
+  --surface2: #1c1c21;
+  --surface3: #242429;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0efe8;
+  --text2: #9998a0;
+  --text3: #65646a;
+  --accent: #ff5c35;
+  --accent2: #ff8c6b;
+  --gold: #f5c842;
+  --teal: #2de0c0;
+  --purple: #b57cf6;
+  --blue: #5b9cf6;
+  --green: #4ade80;
+  --red: #f87171;
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+/* === HEADER === */
+.site-header {
+  background: linear-gradient(135deg, #0d0d0f 0%, #1a0a05 50%, #0d0d0f 100%);
+  border-bottom: 1px solid var(--border2);
+  padding: 2.5rem 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(255,92,53,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .7rem;
+}
+.site-header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: .6rem;
+}
+.site-header h1 em { color: var(--accent); font-style: italic; }
+.header-sub {
+  font-size: 14px;
+  color: var(--text2);
+  max-width: 600px;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+.header-stats {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.hstat {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .4rem .9rem;
+  font-size: 12px;
+  color: var(--text2);
+}
+.hstat strong { color: var(--accent); margin-right: 4px; }
+/* === LAYOUT === */
+.app-layout {
+  display: flex;
+  flex: 1;
+}
+/* === SIDEBAR === */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 1rem 0 2rem;
+}
+.sidebar-search {
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: .5rem;
+}
+.sidebar-search input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 7px;
+  padding: .5rem .75rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+}
+.sidebar-search input::placeholder { color: var(--text3); }
+.sidebar-search input:focus { border-color: var(--accent); }
+.month-group { margin-bottom: .25rem; }
+.month-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: .55rem 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  transition: color .15s;
+}
+.month-toggle:hover { color: var(--text2); }
+.month-toggle.active-month { color: var(--accent); }
+.month-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.month-weeks { display: none; padding-left: .5rem; }
+.month-weeks.open { display: block; }
+.week-group { margin: 2px 0; }
+.week-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: .4rem .75rem .4rem 1.25rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--text2);
+  border-radius: 6px;
+  transition: background .12s, color .12s;
+}
+.week-toggle:hover { background: var(--surface2); color: var(--text); }
+.week-toggle.active-week { background: var(--surface3); color: var(--text); }
+.week-days { display: none; padding-left: .5rem; }
+.week-days.open { display: block; }
+.day-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: .3rem .6rem .3rem 1.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--text3);
+  border-radius: 5px;
+  transition: all .12s;
+  line-height: 1.35;
+}
+.day-btn:hover { background: var(--surface2); color: var(--text2); }
+.day-btn.active { background: rgba(255,92,53,0.1); color: var(--accent2); }
+.day-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+/* === MAIN === */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 2.5rem 4rem;
+  max-width: 860px;
+}
+.welcome-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  padding: 3rem 0;
+}
+.welcome-screen .big-emoji { font-size: 3rem; margin-bottom: 1rem; }
+.welcome-screen h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: .75rem;
+}
+.welcome-screen p { color: var(--text2); font-size: 15px; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+.day-view { display: none; }
+.day-view.visible { display: block; }
+/* === DAY BREADCRUMB === */
+.day-breadcrumb {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: .08em;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.day-breadcrumb span { color: var(--accent); }
+/* === DAY HEADER === */
+.day-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.day-number-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: .75rem;
+}
+.day-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text);
+  margin-bottom: .6rem;
+}
+.day-subtitle {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+.day-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dtag {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+/* === SECTION CARDS === */
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: .85rem;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.section-label .icon {
+  width: 20px; height: 20px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+.section-card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: .75rem;
+  line-height: 1.4;
+}
+.section-card p {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.75;
+  margin-bottom: .65rem;
+}
+.section-card p:last-child { margin-bottom: 0; }
+.section-card ul {
+  list-style: none;
+  padding: 0;
+}
+.section-card ul li {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.65;
+  padding: .3rem 0;
+  padding-left: 1.25rem;
+  position: relative;
+}
+.section-card ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 12px;
+}
+/* === SPICY TIP === */
+.spicy-tip {
+  background: linear-gradient(135deg, rgba(255,92,53,0.08) 0%, rgba(245,200,66,0.06) 100%);
+  border: 1px solid rgba(255,92,53,0.25);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+.spicy-tip::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: linear-gradient(180deg, var(--accent), var(--gold));
+}
+.spicy-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: .6rem;
+}
+.spicy-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(255,92,53,0.12);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.spicy-tip p {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.7;
+}
+.spicy-tip strong { color: var(--gold); }
+/* === REFERENCES === */
+.refs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: .25rem;
+}
+.ref-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: .75rem 1rem;
+  text-decoration: none;
+  transition: border-color .15s, background .15s;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ref-item:hover {
+  border-color: var(--border2);
+  background: var(--surface3);
+}
+.ref-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ref-text {}
+.ref-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  display: block;
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+.ref-type {
+  font-size: 11px;
+  color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+/* === TASK BOX === */
+.task-box {
+  background: rgba(45,224,192,0.05);
+  border: 1px solid rgba(45,224,192,0.15);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.task-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: .6rem;
+  display: flex; align-items: center; gap: 6px;
+}
+.task-box ul li { font-size: 13.5px; color: var(--text2); padding: .25rem 0 .25rem 1.25rem; position: relative; }
+.task-box ul li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-size: 11px; }
+/* === NAV ARROWS === */
+.day-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.nav-btn {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .85rem 1rem;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text2);
+  font-size: 13px;
+  text-align: center;
+  transition: all .15s;
+}
+.nav-btn:hover { border-color: var(--accent); color: var(--text); background: rgba(255,92,53,0.04); }
+.nav-btn .nav-label { font-size: 10px; color: var(--text3); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .1em; display: block; margin-bottom: 3px; }
+/* === PROGRESS BAR === */
+.progress-bar-wrap {
+  background: var(--surface2);
+  border-radius: 3px;
+  height: 3px;
+  margin-bottom: 1.75rem;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  border-radius: 3px;
+  transition: width .4s ease;
+}
+/* === CONCEPT BLOCKS === */
+.concept-block {
+  background: var(--surface2);
+  border-left: 3px solid var(--purple);
+  border-radius: 0 8px 8px 0;
+  padding: .85rem 1rem;
+  margin: .65rem 0;
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.65;
+}
+.concept-block strong { color: var(--purple); }
+.code-inline {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  background: rgba(255,255,255,0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--teal);
+}
+/* === FORMULA BOX === */
+.formula-box {
+  background: rgba(91,156,246,0.06);
+  border: 1px dashed rgba(91,156,246,0.2);
+  border-radius: 8px;
+  padding: .85rem 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--blue);
+  margin: .6rem 0;
+  line-height: 1.6;
+}
+/* === SCROLLBAR === */
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 3px; }
+.main-content::-webkit-scrollbar { width: 4px; }
+.main-content::-webkit-scrollbar-thumb { background: var(--surface3); }
+/* === MONTH COLORS === */
+.m1 { background: rgba(255,92,53,0.12); color: #ff5c35; border-color: rgba(255,92,53,0.3); }
+.m2 { background: rgba(245,200,66,0.12); color: #f5c842; border-color: rgba(245,200,66,0.3); }
+.m3 { background: rgba(181,124,246,0.12); color: #b57cf6; border-color: rgba(181,124,246,0.3); }
+.m4 { background: rgba(45,224,192,0.12); color: #2de0c0; border-color: rgba(45,224,192,0.3); }
+.m5 { background: rgba(91,156,246,0.12); color: #5b9cf6; border-color: rgba(91,156,246,0.3); }
+.m6 { background: rgba(74,222,128,0.12); color: #4ade80; border-color: rgba(74,222,128,0.3); }
+.dot-m1 { background: #ff5c35; }
+.dot-m2 { background: #f5c842; }
+.dot-m3 { background: #b57cf6; }
+.dot-m4 { background: #2de0c0; }
+.dot-m5 { background: #5b9cf6; }
+.dot-m6 { background: #4ade80; }
+/* === TAG TYPES === */
+.tag-tool { background: rgba(91,156,246,0.1); color: #5b9cf6; border-color: rgba(91,156,246,0.25); }
+.tag-project { background: rgba(245,200,66,0.1); color: #f5c842; border-color: rgba(245,200,66,0.25); }
+.tag-ai { background: rgba(181,124,246,0.1); color: #b57cf6; border-color: rgba(181,124,246,0.25); }
+.tag-review { background: rgba(248,113,113,0.1); color: #f87171; border-color: rgba(248,113,113,0.25); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-label">// Full-Stack Digital Marketing + AI Mastery</div>
+  <h1>180-Day <em>Detailed</em> Curriculum<br>with Spicy Tips & References</h1>
+  <div class="header-sub">Every day. Every concept. Every trick. Every tool. Select a day from the sidebar to dive in.</div>
+  <div class="header-stats">
+    <div class="hstat"><strong>180</strong> Days</div>
+    <div class="hstat"><strong>24</strong> Weeks</div>
+    <div class="hstat"><strong>6</strong> Phases</div>
+    <div class="hstat"><strong>540+</strong> Spicy Tips</div>
+    <div class="hstat"><strong>400+</strong> References</div>
+  </div>
+</header>
+
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-search">
+      <input type="text" id="searchInput" placeholder="Search topics, tools..." oninput="filterDays(this.value)">
+    </div>
+    <div id="sidebarNav"></div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main-content" id="mainContent">
+    <div class="welcome-screen" id="welcomeScreen">
+      <div class="big-emoji">🚀</div>
+      <h2>Ready to master Digital Marketing + AI?</h2>
+      <p>Click any day in the sidebar to get detailed explanations, actionable steps, spicy insider tips, and the best references — curated for every single day of your 180-day journey.</p>
+    </div>
+    <div id="dayViewContainer"></div>
+  </main>
+</div>
+
+<script>
+// ================================================================
+// CURRICULUM DATA — ALL 180 DAYS
+// ================================================================
+const CURRICULUM = {
+  months: [
+    {
+      id: 1, title: "Digital Marketing Foundations", color: "m1", dot: "dot-m1",
+      weeks: [
+        {
+          id: 1, title: "Marketing Fundamentals & Mindset", days: [
+            {
+              day: 1, title: "What is Digital Marketing? The Complete Landscape", type: "tool",
+              subtitle: "Understand the full ecosystem of digital marketing before touching any tool.",
+              learn: "Digital marketing is any marketing that lives on a screen or network. It splits into: **Owned media** (your website, email list), **Paid media** (Google Ads, Meta Ads), and **Earned media** (press, backlinks, social shares). The major channels are: SEO (appearing in search), SEM (paying to appear in search), Social Media Marketing, Email Marketing, Content Marketing, Affiliate Marketing, Influencer Marketing, and Display Advertising.",
+              concepts: [
+                "Owned vs Paid vs Earned Media — memorize this trinity forever",
+                "The Customer Journey: Awareness → Consideration → Decision → Loyalty",
+                "Digital marketing is measurable unlike traditional — every click, view, scroll can be tracked",
+                "The algorithm drives visibility. Understand: each platform has its own algorithm with its own logic"
+              ],
+              tasks: [
+                "Create accounts on Google Analytics, Google Search Console, Meta Business Suite",
+                "Follow 10 marketing thought leaders on LinkedIn (Neil Patel, Rand Fishkin, Jon Loomer)",
+                "Bookmark HubSpot Blog, Backlinko, Search Engine Journal as daily reads",
+                "Watch: 'Digital Marketing Full Course' by Google (free on Skillshop)"
+              ],
+              spicy: "Most beginners study marketing in silos — they only learn SEO or only learn ads. The real money is in understanding how channels AMPLIFY each other. An SEO blog post fuels ad retargeting audiences. An email list is a lookalike seed audience for Meta Ads. Start thinking in ecosystems from Day 1.",
+              refs: [
+                { title: "HubSpot Marketing Blog", type: "Blog", icon: "📰" },
+                { title: "Moz Beginner's Guide to SEO", type: "Free Guide", icon: "📖" },
+                { title: "Google Digital Garage", type: "Free Course", icon: "🎓" },
+                { title: "'This Is Marketing' — Seth Godin", type: "Book", icon: "📚" }
+              ]
+            },
+            {
+              day: 2, title: "The Marketing Funnel: TOFU / MOFU / BOFU", type: "project",
+              subtitle: "The funnel is the strategic backbone of every campaign you'll ever run.",
+              learn: "TOFU (Top of Funnel) = Awareness — people don't know you exist yet. Use: Blog posts, Reels, YouTube, Podcasts, PR. MOFU (Middle of Funnel) = Consideration — they know you, evaluating options. Use: Case studies, Webinars, Email sequences, Comparison content. BOFU (Bottom of Funnel) = Conversion — ready to buy. Use: Demo offers, Free trials, Discounts, Testimonials, Sales pages.",
+              concepts: [
+                "Different content for different funnel stages — a viral Reel attracts strangers, a case study closes them",
+                "The funnel is NOT linear in 2025 — people enter at any stage via search, ads, referrals",
+                "Your job: move people DOWN the funnel as efficiently as possible",
+                "Average customer touches: 7–12 before buying. Multi-touch marketing matters."
+              ],
+              tasks: [
+                "Map a real brand's funnel — pick any DTC brand and identify their TOFU/MOFU/BOFU content",
+                "Sketch a funnel diagram for a hypothetical brand in your niche",
+                "Identify what content is missing in their funnel (gap = your opportunity)"
+              ],
+              spicy: "The biggest mistake beginners make: creating ONLY TOFU content (viral posts, brand awareness) without any MOFU or BOFU. Awareness without conversion = a hobby, not a business. Always ask: 'What happens AFTER someone sees this?' Build the next step before you build the top.",
+              refs: [
+                { title: "HubSpot: What is a Marketing Funnel?", type: "Article", icon: "🔗" },
+                { title: "Russell Brunson — DotCom Secrets", type: "Book", icon: "📚" },
+                { title: "Demand Curve Newsletter", type: "Newsletter", icon: "📨" },
+                { title: "Funnel Hacking Live Talks (YouTube)", type: "Video", icon: "▶️" }
+              ]
+            },
+            {
+              day: 3, title: "Customer Persona Creation & Market Research", type: "tool",
+              subtitle: "You cannot market to 'everyone'. The riches are in the niches.",
+              learn: "A customer persona (aka buyer persona or ICP — Ideal Customer Profile) is a semi-fictional representation of your best customer. Go beyond demographics. Include: Job/Role, Goals, Frustrations (pain points), What they Google before buying, What objections they have, Where they hang out online, What influencers they follow. The best personas are built from REAL data — interviews, surveys, reviews, forum scraping.",
+              concepts: [
+                "Demographics: Age, Gender, Location, Income, Education",
+                "Psychographics: Values, Lifestyle, Motivations, Fears — far more powerful than demographics",
+                "Job-to-be-done framework: people 'hire' products to do a job for them",
+                "Pain Point vs Desire: Market to both — pain = push away from problem, desire = pull toward outcome"
+              ],
+              tasks: [
+                "Use AnswerThePublic.com to find what your audience asks about your niche",
+                "Read 50 Amazon/Google reviews of competitor products in your niche — mine for exact language",
+                "Build a 1-page persona doc with: name, job, 3 goals, 3 frustrations, preferred channels",
+                "Use SparkToro to find what your audience reads/follows"
+              ],
+              spicy: "Amazon reviews are a goldmine that 90% of marketers ignore. When you read a 4-star review, you find BOTH what customers love AND what they wish was better. Use this exact language in your ad copy and emails — when customers read their own words, conversion rates skyrocket. This is called 'Voice of Customer' (VOC) copywriting.",
+              refs: [
+                { title: "AnswerThePublic.com", type: "Free Tool", icon: "🔧" },
+                { title: "SparkToro Audience Research", type: "Tool", icon: "🔧" },
+                { title: "HubSpot Persona Generator", type: "Free Tool", icon: "🔧" },
+                { title: "'Obviously Awesome' — April Dunford", type: "Book", icon: "📚" }
+              ]
+            },
+            {
+              day: 4, title: "Brand Identity, Positioning & USP", type: "project",
+              subtitle: "In a noisy market, clarity wins. Your brand is the promise you keep.",
+              learn: "Brand positioning is the space you occupy in your customer's mind. Your USP (Unique Selling Proposition) answers: 'Why should I buy from YOU instead of anyone else?' Positioning is NOT about features — it's about the emotional and rational story you tell. Brand voice is how your brand sounds — formal, playful, bold, authoritative. Every piece of content should sound like it came from the same person.",
+              concepts: [
+                "Positioning Statement formula: For [target customer] who [need/problem], [brand] is the [category] that [key benefit] unlike [competition]",
+                "Brand archetypes: Hero, Sage, Jester, Caregiver, Explorer — pick one, be it consistently",
+                "USP ≠ tagline. A USP is strategic, a tagline is the public expression of it",
+                "Blue Ocean Strategy: compete where others aren't, not where everyone is"
+              ],
+              tasks: [
+                "Write a positioning statement for 3 different brands you admire",
+                "Create a brand voice doc: 3 personality adjectives + 3 things the brand would NEVER say",
+                "Build a simple brand kit: logo concept, 2 fonts, 3 colors, voice guidelines"
+              ],
+              spicy: "The most profitable positioning move you can make is 'category creation' — don't compete in an existing category, CREATE a new one where you're automatically #1. Apple didn't make 'a better MP3 player', they created '1000 songs in your pocket'. What category can you OWN?",
+              refs: [
+                { title: "'Obviously Awesome' — April Dunford", type: "Book", icon: "📚" },
+                { title: "'Building a StoryBrand' — Donald Miller", type: "Book", icon: "📚" },
+                { title: "Canva Brand Kit", type: "Tool", icon: "🎨" },
+                { title: "Marty Neumeier — 'Zag'", type: "Book", icon: "📚" }
+              ]
+            },
+            {
+              day: 5, title: "Competitor Analysis Frameworks", type: "tool",
+              subtitle: "Your competitors have already done years of market research. Study them ruthlessly.",
+              learn: "Competitor analysis reveals: what's working in the market, what keywords they rank for, what ads they run, what content gets engagement, their pricing strategy, and their weaknesses (your opportunity). Use a layered approach: direct competitors (same product, same audience), indirect competitors (different product, same audience need), and substitute competitors (people doing nothing — status quo).",
+              concepts: [
+                "SWOT Analysis: Strengths, Weaknesses, Opportunities, Threats",
+                "SimilarWeb shows traffic sources, top pages, geographic split",
+                "SEMrush / Ahrefs: see competitor keywords, backlinks, ad spend",
+                "Meta Ad Library: see every ad any brand is currently running (free)"
+              ],
+              tasks: [
+                "Identify 5 competitors. Do a full audit: website, social media, ads, pricing, reviews",
+                "Use Meta Ad Library to screenshot 10 competitor ads and note hooks and angles",
+                "Pull competitor keyword rankings from SimilarWeb or Ubersuggest",
+                "Create a competitive matrix: You vs Competitors across 5-7 criteria"
+              ],
+              spicy: "The Meta Ad Library is the most underused free tool in digital marketing. You can see EVERY ad a competitor runs, how long they've been running it (= proof it's profitable), and the exact creative. An ad running for 30+ days = a WINNER. Model the structure, not the copy. This is legal competitive intelligence.",
+              refs: [
+                { title: "Meta Ad Library — facebook.com/ads/library", type: "Free Tool", icon: "🔧" },
+                { title: "SimilarWeb.com", type: "Tool", icon: "🔧" },
+                { title: "Ubersuggest by Neil Patel", type: "Tool", icon: "🔧" },
+                { title: "Ahrefs Webmaster Tools (free)", type: "Tool", icon: "🔧" }
+              ]
+            },
+            {
+              day: 6, title: "KPIs, Metrics & Marketing Measurement Basics", type: "project",
+              subtitle: "If you can't measure it, you can't improve it. Data is the language of marketing.",
+              learn: "Key Performance Indicators (KPIs) are the metrics that directly map to your business goals. Vanity metrics (likes, followers) look good but don't grow revenue. North Star Metrics are the ONE metric that best captures value delivered to customers. Critical formulas every marketer must know by heart.",
+              concepts: [
+                "CTR (Click-Through Rate) = Clicks ÷ Impressions × 100",
+                "CPC (Cost Per Click) = Total Spend ÷ Total Clicks",
+                "CPM (Cost Per 1,000 Impressions) = (Spend ÷ Impressions) × 1000",
+                "ROAS (Return on Ad Spend) = Revenue ÷ Ad Spend",
+                "CAC (Customer Acquisition Cost) = Total Marketing Spend ÷ New Customers",
+                "LTV (Lifetime Value) = Avg Purchase Value × Purchase Frequency × Customer Lifespan"
+              ],
+              tasks: [
+                "Build a KPI dashboard in Google Sheets with formulas for all 6 metrics above",
+                "Calculate the LTV:CAC ratio for 3 different business models",
+                "Practice: Given ₹50,000 ad spend, 2,500 clicks, 50 sales at ₹2,000 avg — what is ROAS, CPL, CPC?"
+              ],
+              spicy: "Most clients obsess over CPM and CPC. Smart marketers obsess over CAC vs LTV. If your LTV is ₹10,000 and your CAC is ₹500, you can AFFORD to spend more than competitors. Know your numbers and you can outbid everyone in your market while being MORE profitable.",
+              refs: [
+                { title: "Klipfolio KPI Library", type: "Free Resource", icon: "📖" },
+                { title: "Google Analytics Help Center", type: "Docs", icon: "📄" },
+                { title: "'Measure What Matters' — John Doerr", type: "Book", icon: "📚" },
+                { title: "HubSpot Marketing Metrics Calculator", type: "Tool", icon: "🔧" }
+              ]
+            },
+            {
+              day: 7, title: "Toolstack Setup: GA4, Search Console, Canva", type: "tool",
+              subtitle: "A craftsperson sets up their workshop before building anything. Do it properly once.",
+              learn: "Your core free toolstack forms the foundation of every marketing decision. Google Analytics 4 (GA4) tracks user behavior on your site — every click, page, conversion. Google Search Console (GSC) shows how Google sees your site — what keywords you rank for, clicks, impressions, errors. Canva is your visual creation hub. Set these up properly from Day 1 and connect them together.",
+              concepts: [
+                "GA4 uses an Events-based model (not sessions-based like Universal Analytics)",
+                "GSC is the ONLY direct data source from Google — don't guess, read the data",
+                "Canva: Create a brand kit with your colors, fonts, logo for consistent content",
+                "Connect GA4 + GSC in Google Analytics for keyword data inside GA4"
+              ],
+              tasks: [
+                "Create GA4 property → install on a website (even a free WordPress site)",
+                "Verify a website in Google Search Console → submit sitemap",
+                "Set up Canva Pro trial → create a brand kit → design 5 social media templates",
+                "Install Google Tag Manager (GTM) — it's how pros add tracking without code"
+              ],
+              spicy: "Install Google Tag Manager BEFORE any other tracking code. GTM is a container that holds ALL your tags (GA4, Meta Pixel, LinkedIn Pixel, etc). Without it, you'll be editing website code every time you need to add tracking. With GTM, you add everything through one interface. This saves you hours every month.",
+              refs: [
+                { title: "Google Analytics 4 Setup Guide", type: "Docs", icon: "📄" },
+                { title: "Measure School (YouTube)", type: "YouTube", icon: "▶️" },
+                { title: "Canva Design School", type: "Free Course", icon: "🎓" },
+                { title: "GTM in 1 Hour — Analytics Mania", type: "Tutorial", icon: "▶️" }
+              ]
+            }
+          ]
+        },
+        {
+          id: 2, title: "Content Marketing & Copywriting", days: [
+            {
+              day: 8, title: "Content Marketing Strategy: The Why & The How", type: "project",
+              subtitle: "Content marketing is the only marketing that doesn't feel like marketing.",
+              learn: "Content marketing means creating valuable content that attracts, educates, and converts your audience — without selling directly. It builds TRUST over time. The key is a documented content strategy, not random posting. Content pillars are 3-5 core themes that map back to your audience's interests AND your business goals. Every piece of content should serve one of three purposes: Attract (new audience), Engage (deepen relationship), Convert (drive action).",
+              concepts: [
+                "Content Pillars: define 3-5 themes you consistently create content around",
+                "Content Types: Educational, Inspirational, Entertaining, Promotional (80/20 rule)",
+                "Distribution > Creation: a great piece published nowhere = wasted effort",
+                "Repurposing: 1 long-form piece → 10+ formats across channels"
+              ],
+              tasks: [
+                "Choose a niche. Define 4 content pillars with 5 sub-topics each",
+                "Audit a brand's content: what pillars do they use? What's missing?",
+                "Build a content repurposing tree: Blog → LinkedIn post → 3 tweets → email → Reel script"
+              ],
+              spicy: "The 10x Content principle (from Rand Fishkin): don't create 'good' content, create content that is 10x better than the #1 ranking result. One GREAT piece that ranks beats 100 mediocre pieces. Before writing anything, Google your target keyword and ask: can I make something genuinely 10x more useful?",
+              refs: [
+                { title: "Content Marketing Institute Blog", type: "Blog", icon: "📰" },
+                { title: "Backlinko Content Marketing Hub", type: "Guide", icon: "📖" },
+                { title: "'Content Inc.' — Joe Pulizzi", type: "Book", icon: "📚" },
+                { title: "Ann Handley — 'Everybody Writes'", type: "Book", icon: "📚" }
+              ]
+            },
+            {
+              day: 9, title: "Copywriting Fundamentals: AIDA, PAS, BAB Formulas", type: "project",
+              subtitle: "Copywriting is salesmanship in print. It is the most valuable skill in marketing.",
+              learn: "Copywriting is writing that persuades action. Three core formulas: **AIDA** — Attention (headline grabs), Interest (relevant info), Desire (want-creation), Action (clear CTA). **PAS** — Problem (name the pain), Agitate (make it feel urgent), Solution (your product/service). **BAB** — Before (their current frustrating situation), After (their dream outcome), Bridge (your offer = the bridge between). Use PAS for emotional/pain-driven products, AIDA for awareness campaigns, BAB for transformation-based offers.",
+              concepts: [
+                "Features vs Benefits: Features describe; Benefits sell. 'Waterproof' (feature) → 'Never worry about rain again' (benefit)",
+                "The ONE job of a headline: get the reader to read the first line",
+                "Specificity builds credibility: '37% more conversions' beats 'significantly more conversions'",
+                "Voice of Customer copy = using customers' exact words in your copy"
+              ],
+              tasks: [
+                "Write a 150-word piece using AIDA for any product you use daily",
+                "Rewrite a competitor's bland product description using PAS formula",
+                "Practice: write 10 headlines for a digital marketing course — use numbers, curiosity, and specifics"
+              ],
+              spicy: "The most powerful copywriting trick is specificity. Vague copy creates zero conviction. 'Lose weight fast' vs 'Lose 12 kg in 90 days without cutting carbs'. The second has a number, a timeframe, and removes the #1 objection. Specificity signals you understand the problem deeply. Always ask: how can I make this MORE specific?",
+              refs: [
+                { title: "Copyblogger.com — Copy Academy", type: "Blog", icon: "📰" },
+                { title: "'The Copywriter's Handbook' — Bob Bly", type: "Book", icon: "📚" },
+                { title: "Alex Hormozi — $100M Offers (copywriting chapters)", type: "Book", icon: "📚" },
+                { title: "Swipe-Worthy.com (ad swipe file)", type: "Resource", icon: "🗂️" }
+              ]
+            },
+            {
+              day: 10, title: "Blog Writing & Long-Form SEO Content", type: "project",
+              subtitle: "A great blog post is a 24/7 sales rep that never sleeps.",
+              learn: "Long-form SEO content (1,500-4,000+ words) ranks better because it signals depth, earns more backlinks, and keeps readers on-page longer. The anatomy of a high-ranking blog: Strong title with keyword, Hook intro (don't bury the lead), Short paragraphs + subheadings every 200-300 words, Internal links to related content, External links to authoritative sources, Images with alt text, Schema markup, Clear CTA at the end.",
+              concepts: [
+                "The inverted pyramid: lead with the most important info, details follow",
+                "LSI Keywords (Latent Semantic Indexing): related terms Google expects to see in a thorough article",
+                "Table of Contents: improves UX and can win a featured snippet",
+                "Content freshness signals: update old posts regularly with new data for ranking boosts"
+              ],
+              tasks: [
+                "Write a 1,000-word draft blog post on any digital marketing topic",
+                "Format it properly: H1, H2s, H3s, intro, body, conclusion, CTA",
+                "Install Yoast or Rank Math on a WordPress site and optimize the post to green"
+              ],
+              spicy: "The single fastest way to rank a new blog: target '0 to 100' keywords — queries that have search volume but ZERO optimized content. These are usually very specific questions. Find them by typing a half-complete question into Google and reading the autocomplete suggestions. A 500-word, well-optimized post can rank page 1 in days for these.",
+              refs: [
+                { title: "Backlinko Blog Writing Guide", type: "Guide", icon: "📖" },
+                { title: "Surfer SEO (Content Editor)", type: "Tool", icon: "🔧" },
+                { title: "HubSpot Blog Ideas Generator", type: "Tool", icon: "🔧" },
+                { title: "'On Writing Well' — William Zinsser", type: "Book", icon: "📚" }
+              ]
+            },
+            {
+              day: 11, title: "Headlines, Hooks & CTAs That Convert", type: "project",
+              subtitle: "80% read the headline. Only 20% read the body. The headline IS the marketing.",
+              learn: "The headline does the hardest job in all of marketing — it must stop a scrolling thumb and create enough curiosity to earn the next click/read. Hook formulas: Numbers + Outcome ('7 ways to double your Instagram engagement'), Question hooks ('Why are 91% of marketing blogs ignored?'), Bold claim hooks ('I got 1M views with zero budget — here's exactly how'), Relatable hook ('If you've ever posted a Reel and got 12 views, this is for you'). CTAs: be specific, create urgency, show value. 'Click here' → 'Get your free growth guide now'.",
+              concepts: [
+                "The 4 U's of Headlines: Urgent, Unique, Ultra-specific, Useful — aim for 3 of 4",
+                "Curiosity gap: hint at something valuable without giving it away",
+                "CTA placement: above the fold, mid-content, and end of page (rule of 3)",
+                "Button copy: first-person CTAs convert better — 'Start MY free trial' vs 'Start your free trial'"
+              ],
+              tasks: [
+                "Write 20 headlines for the same blog topic using 5 different formulas",
+                "A/B test two subject lines on your next email using Mailchimp's test feature",
+                "Rewrite the CTAs on 3 websites you visit today — make them more specific and compelling"
+              ],
+              spicy: "The 'so what' test: After every headline you write, ask 'so what?' from the reader's perspective. If the answer is 'nothing, it doesn't affect me' — rewrite. Great headlines make the reader feel: 'this was written for ME specifically'. The more specific and targeted, the higher the CTR, even if it appeals to fewer people.",
+              refs: [
+                { title: "CoSchedule Headline Analyzer", type: "Free Tool", icon: "🔧" },
+                { title: "Sharethrough Headline Scorer", type: "Free Tool", icon: "🔧" },
+                { title: "'Hey Whipple, Squeeze This' — Luke Sullivan", type: "Book", icon: "📚" },
+                { title: "Jon Morrow's Headline Hacks (PDF)", type: "Free Guide", icon: "📄" }
+              ]
+            },
+            {
+              day: 12, title: "Storytelling in Marketing: Brand Narratives", type: "project",
+              subtitle: "Facts tell. Stories sell. The best brands are the best storytellers.",
+              learn: "Humans are wired for story. The StoryBrand framework (Donald Miller): Your customer is the HERO, your brand is the GUIDE (Yoda, not Luke). The story structure: Character (customer) has a Problem, meets a Guide (you) who gives them a Plan, calls them to Action, leading to Success and helping them avoid Failure. This framework applies to your website, ads, emails, and pitch decks.",
+              concepts: [
+                "3-act story structure: Setup (their problem) → Confrontation (stakes) → Resolution (your solution)",
+                "Transformation story: Before → After, this is the ultimate sales framework",
+                "Customer testimonials are YOUR best story — use them verbatim",
+                "Enemy storytelling: define the common enemy (status quo, bad products, waste) that you both fight"
+              ],
+              tasks: [
+                "Rewrite a brand's About page using the StoryBrand framework",
+                "Write a 250-word transformation story for a product (before/after)",
+                "Identify the 'enemy' for 3 different brands — who/what is the villain in their story?"
+              ],
+              spicy: "The most viral content on the internet follows story structure, not information structure. Before you write ANY post, ask: 'What is the story arc here?' Conflict + resolution is infinitely more engaging than tips and facts. A post that goes 'I made a huge mistake...[story]...here's what I learned' will always outperform '7 marketing tips'.",
+              refs: [
+                { title: "'Building a StoryBrand' — Donald Miller", type: "Book", icon: "📚" },
+                { title: "'Storyworthy' — Matthew Dicks", type: "Book", icon: "📚" },
+                { title: "Donald Miller — StoryBrand YouTube", type: "YouTube", icon: "▶️" },
+                { title: "Pixar's 22 Rules of Storytelling", type: "Article", icon: "📰" }
+              ]
+            },
+            {
+              day: 13, title: "Content Calendar Creation & Editorial Planning", type: "tool",
+              subtitle: "Consistency beats creativity. Show up every day with a plan.",
+              learn: "A content calendar is your editorial backbone — it maps what you publish, where, and when. Without it, content becomes reactive and inconsistent. Key elements: Content pillars as columns, Platform rows, Content types, Copy status (idea/draft/approved/scheduled/published), Publishing date, Link to asset. Tools: Notion (most flexible), Trello (visual kanban), Airtable (database-like), Later/Buffer (social scheduling).",
+              concepts: [
+                "Batch content creation: write 4 weeks of content in 2 days — more efficient than daily creation",
+                "The 4-1-1 Rule for social: 4 educational posts : 1 soft promotion : 1 hard sell",
+                "Seasonal content: plan for major events, holidays, industry dates 6 weeks ahead",
+                "Evergreen vs Timely content: 70% evergreen (always relevant) + 30% timely (trending)"
+              ],
+              tasks: [
+                "Build a 30-day content calendar in Notion for a brand: 2 posts/day across 2 platforms",
+                "Color-code by content pillar and post type",
+                "Schedule 7 days of content using Buffer or Later free plan"
+              ],
+              spicy: "The 'Content Waterfall' strategy: create ONE long-form piece per week (blog/podcast/YouTube), then cascade it into 5-7 social posts, 2 email sections, and 10 short-form clips. This way you publish 20+ pieces from ONE idea, and your message reaches people across multiple platforms with the same core value. Companies that do this grow 3x faster.",
+              refs: [
+                { title: "Notion Content Calendar Template", type: "Template", icon: "📋" },
+                { title: "Buffer.com (free scheduling)", type: "Tool", icon: "🔧" },
+                { title: "Later.com (visual scheduling)", type: "Tool", icon: "🔧" },
+                { title: "Gary Vee — Content Model Thesis", type: "Article", icon: "📰" }
+              ]
+            },
+            {
+              day: 14, title: "Week 2 Review: Write 3 Pieces Using Different Frameworks", type: "review",
+              subtitle: "Apply everything. Writing is a skill built through repetition, not theory.",
+              learn: "Today is pure application. The only way to internalize AIDA, PAS, Storytelling, and Headlines is to WRITE. Write poorly first. Write fast. Then edit ruthlessly. The gap between a beginner and a pro copywriter isn't talent — it's volume. Professionals have written thousands of pieces. You need to start accumulating your reps.",
+              tasks: [
+                "Write a 600-word blog post using AIDA structure on 'Why email marketing still works in 2025'",
+                "Write a 250-word Instagram caption using PAS for a digital marketing course",
+                "Write a 200-word email newsletter using Storytelling (transformation arc)",
+                "Share all 3 in a community or with a peer for feedback — brutal feedback > praise"
+              ],
+              spicy: "Read your copy OUT LOUD. If you stumble, the reader will too. If you run out of breath, your sentence is too long. Your ear catches what your eye misses. This is a professional editing technique used by every top copywriter — David Ogilvy, Gary Halbert, Claude Hopkins all used this. It takes 10 minutes and improves copy quality by 30%.",
+              refs: [
+                { title: "Gary Halbert Letter Archive", type: "Free Resource", icon: "📖" },
+                { title: "Copy Hackers Blog", type: "Blog", icon: "📰" },
+                { title: "Swipe File Club (inspiration)", type: "Resource", icon: "🗂️" },
+                { title: "'The Boron Letters' — Gary Halbert (free PDF)", type: "Free Book", icon: "📚" }
+              ]
+            }
+          ]
+        },
+        {
+          id: 3, title: "SEO Foundations", days: [
+            {
+              day: 15, title: "How Search Engines Work: Crawl, Index, Rank", type: "tool",
+              subtitle: "You can't optimize for a system you don't understand.",
+              learn: "Search engines do 3 things: Crawl (discover URLs via links and sitemaps), Index (store and analyze the content), Rank (determine order using 200+ signals). Googlebot follows links like a spider — if a page has no links pointing to it, it may never be crawled. The index is like a massive database — if your page isn't in it, it doesn't exist in search. Ranking signals include: relevance (content match), authority (backlinks), user experience (speed, mobile, engagement).",
+              concepts: [
+                "PageRank: Google's original algorithm — pages with more/better links score higher",
+                "Canonicalization: if the same content exists on multiple URLs, Google may not rank the one you want",
+                "Crawl budget: large sites can have limited crawling — Google won't crawl everything every day",
+                "Mobile-first indexing: Google primarily uses the mobile version of your content for indexing"
+              ],
+              tasks: [
+                "Use 'site:yourdomain.com' in Google to see how many pages are indexed",
+                "Check Google Search Console → Coverage report for errors",
+                "Run a URL through Google's URL Inspection Tool and see how Google sees it"
+              ],
+              spicy: "Here's something Google doesn't advertise: if your site is slow, Google crawls FEWER pages. This means your best content might never get indexed. Page speed is not just a ranking factor — it's an indexation factor. Run your site through PageSpeed Insights weekly. Speed is the foundation everything else is built on.",
+              refs: [
+                { title: "Google Search Central Documentation", type: "Docs", icon: "📄" },
+                { title: "Moz Beginner's Guide to SEO", type: "Free Guide", icon: "📖" },
+                { title: "Ahrefs Academy — SEO Course", type: "Free Course", icon: "🎓" },
+                { title: "Google — 'How Search Works'", type: "Article", icon: "📰" }
+              ]
+            },
+            {
+              day: 16, title: "Keyword Research: Intent, Volume & Competition", type: "tool",
+              subtitle: "Keyword research is market research. Find the words, find the demand.",
+              learn: "Keyword research maps what your audience is actively searching for. The four types of search intent are the most important concept: Informational ('how to run Facebook ads'), Navigational ('Facebook Ads Manager login'), Commercial investigation ('best Facebook ads tools'), Transactional ('buy Facebook ads course'). Prioritize keywords by: Search Volume (how many searches/month), Keyword Difficulty (KD) score, Business Value (does ranking this make us money?), and Search Intent Match.",
+              concepts: [
+                "Long-tail keywords (3+ words): lower volume, lower competition, HIGHER conversion rate",
+                "Keyword difficulty (KD) 0-30: achievable for new sites; 70+: need serious authority",
+                "Google Keyword Planner: use the 'Discover new keywords' feature for content ideas",
+                "People Also Ask (PAA): every PAA question is a keyword opportunity"
+              ],
+              tasks: [
+                "Research 50 keywords for a niche of your choice using Google Keyword Planner (free)",
+                "Classify each keyword by intent: informational/commercial/transactional",
+                "Build a keyword map: one primary keyword per page, 3-5 secondary keywords supporting it"
+              ],
+              spicy: "The 'Keyword Gap' hack: enter your domain and 3 competitors into Ahrefs or SEMrush 'Keyword Gap' tool. It shows keywords ALL your competitors rank for but YOU DON'T. These are proven traffic drivers you're missing. Prioritize these over finding new keywords — the market has already validated them.",
+              refs: [
+                { title: "Google Keyword Planner (free)", type: "Tool", icon: "🔧" },
+                { title: "Ubersuggest.com (Neil Patel)", type: "Tool", icon: "🔧" },
+                { title: "Ahrefs Keyword Generator (free)", type: "Tool", icon: "🔧" },
+                { title: "Backlinko: Keyword Research Guide", type: "Guide", icon: "📖" }
+              ]
+            },
+            {
+              day: 17, title: "On-Page SEO: Title Tags, Meta, Headings, URL Structure", type: "project",
+              subtitle: "On-page SEO is the foundation. Get this right before worrying about anything else.",
+              learn: "On-page SEO is everything you control on your own page. Title Tag: appears in browser tab and SERP — include primary keyword near the start, keep under 60 characters. Meta Description: doesn't directly affect ranking but DOES affect CTR — write a compelling 155-character summary with keyword. H1: one per page, includes primary keyword, mirrors the intent. URL: short, descriptive, keyword-included, no numbers/dates. Internal Links: connect related content to keep users on your site and pass authority.",
+              concepts: [
+                "Title tag formula: Primary Keyword | Brand Name (60 chars max)",
+                "Keyword placement matters: first 100 words, H1, at least one H2, image alt text",
+                "Internal linking: link to high-value pages from high-traffic pages to boost rankings",
+                "Image optimization: compress images, add alt text, use descriptive filenames"
+              ],
+              tasks: [
+                "Audit 5 pages of a website — check title, meta, H1, URL, internal links",
+                "Rewrite the title and meta for each page to be more compelling and keyword-optimized",
+                "Install Screaming Frog free version and crawl a small website — fix all on-page issues"
+              ],
+              spicy: "The CTR Hack for Page 1 Rankings: if you rank on page 1 but your CTR is below the average (5% for position 3-7), rewriting your title tag can INSTANTLY increase traffic without any new content. Google Webmaster Trends data shows title rewrites can boost CTR by 20-60%. Use Power Words, brackets, and numbers in your titles.",
+              refs: [
+                { title: "Screaming Frog SEO Spider (free)", type: "Tool", icon: "🔧" },
+                { title: "Moz On-Page SEO Checker", type: "Tool", icon: "🔧" },
+                { title: "Rank Math WordPress Plugin", type: "Tool", icon: "🔧" },
+                { title: "Backlinko On-Page SEO Guide", type: "Guide", icon: "📖" }
+              ]
+            },
+            {
+              day: 18, title: "Off-Page SEO: Backlinks & Domain Authority", type: "project",
+              subtitle: "Backlinks are votes of confidence. The more quality votes, the higher you rank.",
+              learn: "Off-page SEO is primarily link building — getting other websites to link to yours. A backlink from Forbes is worth 1,000 backlinks from unknown blogs. Link quality factors: Domain Rating (DR) of the linking site, Relevance (same industry = more valuable), Anchor text (the clickable text of the link), Link placement (in editorial content > footer > sidebar). Key link-building strategies: Guest Posting, HARO (Help A Reporter Out), Broken Link Building, Digital PR, Resource Page Outreach.",
+              concepts: [
+                "Domain Rating (DR) / Domain Authority (DA): authority scores 0-100 — higher = stronger",
+                "Nofollow vs Dofollow: dofollow passes 'link juice'; nofollow doesn't — but nofollow links still have value",
+                "Link velocity: gaining 100 links overnight looks unnatural to Google — slow and steady",
+                "Toxic backlinks: links from spammy sites can HURT rankings — run regular backlink audits"
+              ],
+              tasks: [
+                "Sign up for HARO (helpareporter.com) and respond to 3 journalist queries",
+                "Find 5 broken links on competitor resource pages using Ahrefs",
+                "Write a pitch for a guest post on an industry blog",
+                "Audit your backlink profile on Ahrefs Webmaster Tools"
+              ],
+              spicy: "The 'Reverse Outreach' strategy: instead of begging for links, CREATE a data-driven study, original research, or a free tool in your niche. These attract backlinks naturally. Example: 'We analyzed 10,000 Instagram posts and here's what we found'. Journalists and bloggers LOVE original data. One study can earn 500+ backlinks that would cost thousands via traditional outreach.",
+              refs: [
+                { title: "HARO — helpareporter.com", type: "Tool", icon: "🔧" },
+                { title: "Ahrefs Backlink Checker (free)", type: "Tool", icon: "🔧" },
+                { title: "Brian Dean — Link Building Guide (Backlinko)", type: "Guide", icon: "📖" },
+                { title: "'The Art of SEO' — Eric Enge", type: "Book", icon: "📚" }
+              ]
+            },
+            {
+              day: 19, title: "Technical SEO Basics: Speed, Mobile & Core Web Vitals", type: "tool",
+              subtitle: "Technical SEO is the invisible architecture that determines if your content gets seen.",
+              learn: "Technical SEO ensures search engines can efficiently crawl, understand, and index your site. Core Web Vitals (CWV) are Google's user experience metrics: LCP (Largest Contentful Paint) — load time of main content, should be under 2.5s. INP (Interaction to Next Paint) — response to user interactions, should be under 200ms. CLS (Cumulative Layout Shift) — visual stability, should be under 0.1. These are ranking signals AND user experience signals.",
+              concepts: [
+                "SSL certificate (HTTPS): mandatory for Google trust — no SSL = 'Not Secure' warning",
+                "XML Sitemap: a roadmap for Googlebot — list of all important pages on your site",
+                "Robots.txt: tells bots which pages to crawl and which to skip",
+                "Structured Data (Schema): helps Google understand your content — products, reviews, FAQs, events"
+              ],
+              tasks: [
+                "Run your site on Google PageSpeed Insights — fix the top 3 issues listed",
+                "Verify your sitemap is submitted in Google Search Console",
+                "Check your robots.txt file — make sure important pages aren't accidentally blocked",
+                "Install Schema markup for your business type using Google's Structured Data Markup Helper"
+              ],
+              spicy: "Images cause 60-70% of slow load times. Install a free plugin like Smush or ShortPixel on WordPress and compress ALL images to under 100KB. Also switch to WebP format — Google's image format is 25-35% smaller than JPG/PNG at the same quality. Just doing this can improve your LCP score by 1-2 seconds and boost rankings.",
+              refs: [
+                { title: "Google PageSpeed Insights", type: "Free Tool", icon: "🔧" },
+                { title: "Core Web Vitals — web.dev", type: "Docs", icon: "📄" },
+                { title: "Cloudflare (free CDN for speed)", type: "Tool", icon: "🔧" },
+                { title: "Screaming Frog Technical SEO Guide", type: "Guide", icon: "📖" }
+              ]
+            },
+            {
+              day: 20, title: "Local SEO: Google Business Profile Optimization", type: "tool",
+              subtitle: "For local businesses, Google Business Profile is more important than a website.",
+              learn: "Local SEO helps businesses appear in local search results — 'digital marketing agency near me', 'best restaurant in [city]'. The Google Business Profile (GBP) is the foundation. It appears in Google Maps and the 'Local Pack' (the 3 businesses shown above organic results). Ranking factors for GBP: Relevance (category + keywords match), Distance (proximity to searcher), Prominence (reviews, backlinks, citations). NAP consistency: your Name, Address, Phone must be identical everywhere online.",
+              concepts: [
+                "Local Pack: the 3 GBP listings shown above organic results — gets 44% of all clicks",
+                "Citations: mentions of your business NAP on directories (Justdial, IndiaMart, Sulekha)",
+                "Review velocity: steady stream of reviews > a burst then nothing",
+                "GBP Posts: weekly posts about offers, events, products appear directly on your listing"
+              ],
+              tasks: [
+                "Claim and fully complete a Google Business Profile (100% completion = better ranking)",
+                "Add 10 photos (interior, exterior, products, team) — listings with photos get 42% more direction requests",
+                "List on 10 local directories with consistent NAP",
+                "Draft a review request email/message template to send to past customers"
+              ],
+              spicy: "Reply to EVERY Google review — positive and negative. Google uses reply-rate as an engagement signal. More importantly, your responses to negative reviews are read by future customers. A thoughtful, professional response to a 1-star review converts more customers than 10 five-star reviews. This is reputation management gold.",
+              refs: [
+                { title: "Google Business Profile Help Center", type: "Docs", icon: "📄" },
+                { title: "Whitespark Local Citation Finder", type: "Tool", icon: "🔧" },
+                { title: "BrightLocal Local SEO Guide", type: "Guide", icon: "📖" },
+                { title: "Moz Local SEO Learning Center", type: "Free Course", icon: "🎓" }
+              ]
+            },
+            {
+              day: 21, title: "SEO Project: Full Website Audit", type: "review",
+              subtitle: "An SEO audit is how professionals diagnose and fix a website's visibility problems.",
+              learn: "A professional SEO audit covers 6 areas: Technical (crawlability, speed, mobile), On-Page (title tags, content, schema), Off-Page (backlinks, authority), Content (quality, gaps, duplicates), Local (if applicable), and UX (bounce rate, dwell time). Your deliverable is a prioritized list of issues with impact ratings and fix instructions.",
+              tasks: [
+                "Choose a real website (yours, a friend's, or a public brand)",
+                "Run Screaming Frog crawl — export and analyze: broken links, missing titles, duplicate content",
+                "Pull keyword rankings from Ahrefs Webmaster Tools",
+                "Check backlink profile — identify any toxic links",
+                "Produce a 10-point SEO audit report with Priority: High/Medium/Low for each issue",
+                "Present recommendations with expected impact on organic traffic"
+              ],
+              spicy: "When auditing, look for the 'quick wins' first — pages ranking on page 2 (positions 11-20) for high-volume keywords. A small optimization push can move these to page 1 and DOUBLE your traffic. This is the most efficient SEO work: pages already indexed and with some authority just need a small boost.",
+              refs: [
+                { title: "Ahrefs Site Audit Tool", type: "Tool", icon: "🔧" },
+                { title: "Screaming Frog SEO Spider", type: "Tool", icon: "🔧" },
+                { title: "SEMrush Site Audit", type: "Tool", icon: "🔧" },
+                { title: "Technical SEO Audit Template (Moz)", type: "Template", icon: "📋" }
+              ]
+            }
+          ]
+        },
+        {
+          id: 4, title: "Social Media & AI Introduction", days: [
+            {
+              day: 22, title: "Social Media Marketing: Platform Strategy Overview", type: "tool",
+              subtitle: "Each platform is a different country with its own culture, language, and rules.",
+              learn: "Platform strategy = aligning your content format with your audience's platform behavior. Instagram: visual, emotional, lifestyle, B2C, 18-35. LinkedIn: professional, B2B, thought leadership, career. YouTube: long-form education, tutorials, entertainment, high intent. X (Twitter): real-time commentary, networking, B2B thought leadership. TikTok: entertainment-first, discovery-driven, broad demographics now. Pinterest: aspirational, purchase-intent, home/fashion/food niche. The fatal mistake: trying to be on ALL platforms. Pick 2, dominate them.",
+              concepts: [
+                "Platform-specific content: a LinkedIn article ≠ an Instagram caption — adapt tone, format, length",
+                "Algorithm differences: Instagram rewards saves/shares, LinkedIn rewards comments, YouTube rewards watch time",
+                "Organic vs Paid: each platform has different organic reach — LinkedIn organic is still strong, Instagram less so",
+                "Platform lifecycle: early = easy growth (TikTok 2019, LinkedIn 2021). Mature = pay to play"
+              ],
+              tasks: [
+                "Audit your personal or client social media presence across all platforms",
+                "Define your PRIMARY platform (most audience overlap with your niche)",
+                "Study the top 5 accounts in your niche on your primary platform — what do they do differently?"
+              ],
+              spicy: "The Platform Arbitrage Opportunity: Attention prices differ wildly by platform. In 2025, LinkedIn organic reach is 3-5x stronger than Instagram. A post that gets 50 likes on Instagram might get 5,000 views on LinkedIn. Smart marketers migrate content to where attention is CHEAP. Always ask: 'Where is undervalued attention right now?'",
+              refs: [
+                { title: "Sprout Social — Social Media Statistics 2025", type: "Report", icon: "📊" },
+                { title: "Hootsuite Digital Report 2025", type: "Report", icon: "📊" },
+                { title: "'Jab, Jab, Jab, Right Hook' — Gary Vee", type: "Book", icon: "📚" },
+                { title: "Social Media Examiner Podcast", type: "Podcast", icon: "🎙️" }
+              ]
+            },
+            {
+              day: 23, title: "Instagram Marketing: Reels, Carousels & Growth Strategy", type: "project",
+              subtitle: "Instagram in 2025 is a discovery engine, not just a social network.",
+              learn: "Instagram's algorithm rewards content that keeps people on the platform. Reels (video, up to 90s): highest organic reach, discovery-focused — prioritize hook in first 1-2 seconds. Carousels: highest engagement rate among static formats, people swipe which triggers algorithm. Single Images: lowest reach but good for branding. Stories: 24-hour, relationship-building, not discovery. Hooks that kill on Reels: Controversial statement, Surprising statistic, 'You're doing X wrong', 'What nobody tells you about...'",
+              concepts: [
+                "Reels hook formula: [Bold statement/question] in first 3 words on screen + voice",
+                "Hashtag strategy 2025: 3-5 niche hashtags, not 30 broad ones",
+                "Keyword optimization: Instagram is now indexed by Google — use keywords in caption and bio",
+                "Consistency over viral: posting 5x/week for 6 months beats going viral once"
+              ],
+              tasks: [
+                "Create a Reel script using the hook formula — record it (even if you don't post it)",
+                "Design a 7-slide carousel in Canva on a marketing topic",
+                "Optimize your Instagram bio: keyword in name field, clear value prop, CTA, link",
+                "Analyze 10 Reels in your niche — note the hooks, length, text overlay patterns"
+              ],
+              spicy: "The 'Save Rate' is Instagram's most powerful hidden metric. When someone SAVES your post, the algorithm reads it as 'this is content worth returning to' — the strongest signal. Create content people want to save: checklists, templates, resources, step-by-step guides. Ask yourself before every post: 'Would I save this?' If not, it's not good enough.",
+              refs: [
+                { title: "Later.com Blog — Instagram Strategy", type: "Blog", icon: "📰" },
+                { title: "Vanessa Lau YouTube (Instagram growth)", type: "YouTube", icon: "▶️" },
+                { title: "Adam Mosseri (Instagram CEO) Instagram", type: "Resource", icon: "📱" },
+                { title: "Metricool — Instagram Analytics", type: "Tool", icon: "🔧" }
+              ]
+            },
+            {
+              day: 24, title: "LinkedIn for B2B Marketing & Personal Branding", type: "project",
+              subtitle: "LinkedIn is the most valuable organic platform for business in 2025.",
+              learn: "LinkedIn has 1+ billion members with INTENT — people are there for professional growth, business, and career. Algorithm boosts: content that generates comments in the first 60 minutes is distributed to connections of commenters (massive organic reach multiplier). Best-performing content types: Personal stories with professional lessons, Data/research insights, Controversial industry opinions, Step-by-step how-tos, Before/after transformations. Profile optimization: headline is searchable — use keywords not just your job title.",
+              concepts: [
+                "The 'POV' format: strong opinion + 'here's why' + proof = highest engagement",
+                "LinkedIn newsletter: subscribers get email notifications = guaranteed reach",
+                "Commenting strategy: comment thoughtfully on 10 posts/day before posting — warms the algorithm",
+                "Creator Mode: activates 'Follow' button instead of Connect — for thought leaders"
+              ],
+              tasks: [
+                "Rewrite your LinkedIn headline: 'I help [audience] achieve [outcome] via [method]' formula",
+                "Write a LinkedIn post using a personal story with a marketing lesson",
+                "Comment meaningfully on 10 posts in your niche with genuine insights",
+                "Start a LinkedIn newsletter with a niche topic — publish first edition"
+              ],
+              spicy: "LinkedIn's best-kept secret: commenting on posts from accounts with large followings BEFORE they blow up. If you're the 1st or 2nd commenter with a quality insight, and that post goes viral, YOUR comment is shown to all their followers. One great comment can drive 200+ profile views and connection requests. This is free, massive reach with zero content creation.",
+              refs: [
+                { title: "Justin Welsh LinkedIn (study his content)", type: "Profile", icon: "👤" },
+                { title: "Richard van der Blom — LinkedIn Algorithm", type: "Report", icon: "📊" },
+                { title: "'The LinkedIn Playbook' by Adam Houlahan", type: "Book", icon: "📚" },
+                { title: "Shield App — LinkedIn Analytics", type: "Tool", icon: "🔧" }
+              ]
+            },
+            {
+              day: 25, title: "YouTube Marketing: Thumbnails, Titles & SEO", type: "tool",
+              subtitle: "YouTube is the second largest search engine and the third most visited site on Earth.",
+              learn: "YouTube success = CTR × Watch Time. CTR is driven by thumbnail + title. Watch Time determines if YouTube recommends your video. YouTube SEO: keyword in video title, description (first 125 characters matter), tags, chapter timestamps, spoken keywords (YouTube transcribes audio). Thumbnail best practices: close-up face with strong emotion, bold 3-4 word text (huge font), high contrast background, consistent brand style for recognition.",
+              concepts: [
+                "Click-Through Rate (CTR) benchmark: 4-10% is good, 10%+ is excellent",
+                "Average View Duration (AVD): aim for 50%+ of video length",
+                "Pattern interrupt: change scene/camera every 20-30 seconds to retain attention",
+                "Playlists: group related videos → increases session watch time → boosts channel ranking"
+              ],
+              tasks: [
+                "Install TubeBuddy extension — analyze your or a competitor's YouTube channel",
+                "Design 3 thumbnail variations for the same video in Canva — A/B test them",
+                "Write an SEO-optimized video description (300 words, keyword-rich, links to website)",
+                "Analyze a competitor's top 5 videos — identify common patterns in thumbnails and titles"
+              ],
+              spicy: "The fastest way to grow on YouTube: make a video about something trending RIGHT NOW in your niche that has ZERO good explanations. Use Google Trends, search YouTube and notice where results are outdated or poor. Being first + clear > being perfect + late. Recency bias on YouTube is huge — a 2025 video will be recommended over a 2022 video for most searches.",
+              refs: [
+                { title: "TubeBuddy Chrome Extension", type: "Tool", icon: "🔧" },
+                { title: "VidIQ — YouTube SEO Tool", type: "Tool", icon: "🔧" },
+                { title: "Think Media YouTube Channel", type: "YouTube", icon: "▶️" },
+                { title: "Backlinko: YouTube SEO Guide", type: "Guide", icon: "📖" }
+              ]
+            },
+            {
+              day: 26, title: "Social Media Scheduling & Management Tools", type: "tool",
+              subtitle: "Automation handles the repetitive. Your brain handles the creative and strategic.",
+              learn: "Social media scheduling tools batch your publishing workflow, maintain consistency, and provide analytics without logging into each platform daily. Key tools: Buffer (simple, clean, best for beginners), Later (visual calendar, great for Instagram), Metricool (all-in-one including analytics + competitor analysis), Hootsuite (enterprise features, expensive), Feedhive (AI-powered, great for LinkedIn). Workflow: Create content in batches → load into scheduler → review analytics weekly → adjust strategy monthly.",
+              tasks: [
+                "Set up Buffer free plan: connect Instagram + LinkedIn + Facebook",
+                "Schedule 7 days of content for 2 platforms",
+                "Set up Metricool to track your social analytics",
+                "Create a weekly content review system: what performed, what didn't, why?"
+              ],
+              spicy: "Never auto-publish at the 'best time to post' suggested by tools without testing YOUR audience first. These are averages across millions of accounts. Your specific audience might be most active at completely different times. Use trial data: post the same content type at 3 different times across 3 weeks, track engagement. Your data beats generic data every time.",
+              refs: [
+                { title: "Buffer.com", type: "Tool", icon: "🔧" },
+                { title: "Metricool.com", type: "Tool", icon: "🔧" },
+                { title: "Publer — Social Media Scheduling", type: "Tool", icon: "🔧" },
+                { title: "Socialbakers Social Media Benchmarks", type: "Report", icon: "📊" }
+              ]
+            },
+            {
+              day: 27, title: "Introduction to AI in Marketing: The Landscape in 2025", type: "ai",
+              subtitle: "AI isn't replacing marketers. AI-powered marketers are replacing non-AI marketers.",
+              learn: "AI in marketing has matured from hype to reality. In 2025, AI touches every channel: Content (ChatGPT, Claude, Jasper for writing), Visuals (Midjourney, Firefly, DALL-E), SEO (Surfer, Clearscope), Paid Ads (Performance Max, Meta Advantage+), Email (Klaviyo AI, Mailchimp AI), CRM (HubSpot AI), Analytics (GA4 Insights, Tableau AI). The AI Marketer's Advantage: AI handles the 80% of repetitive, time-consuming tasks so you can focus on the 20% of strategic, creative, relationship-driven work that AI cannot do.",
+              concepts: [
+                "Generative AI: creates new content from prompts (ChatGPT, Claude, Midjourney)",
+                "Predictive AI: forecasts behavior from historical data (ad bidding algorithms, churn prediction)",
+                "Agentic AI: takes actions autonomously based on goals (n8n, Zapier + AI)",
+                "The Human-AI Collaboration Stack: Human provides strategy + judgment + brand voice; AI provides speed + scale + research"
+              ],
+              tasks: [
+                "Create accounts: ChatGPT (free), Claude.ai (free), Perplexity.ai (free)",
+                "Generate 10 Instagram captions for a brand using ChatGPT — evaluate quality",
+                "Ask Claude to write a blog outline and compare it to ChatGPT's output",
+                "Read: 'State of AI in Marketing 2025' by HubSpot"
+              ],
+              spicy: "The real AI advantage isn't using AI — everyone does that now. The advantage is building SYSTEMS with AI. A solo marketer with a well-designed AI workflow can output what a 5-person team does. Start thinking like a system designer, not a user. Every manual, repetitive task you do is a candidate for automation. Document your workflows first, then automate them.",
+              refs: [
+                { title: "ChatGPT — chat.openai.com", type: "Tool", icon: "🤖" },
+                { title: "Claude.ai", type: "Tool", icon: "🤖" },
+                { title: "HubSpot State of AI Report 2025", type: "Report", icon: "📊" },
+                { title: "Every.to — AI newsletter for professionals", type: "Newsletter", icon: "📨" }
+              ]
+            },
+            {
+              day: 28, title: "ChatGPT & Claude for Content Creation", type: "ai",
+              subtitle: "AI is your co-writer, researcher, and first-draft machine. Learn to direct it.",
+              learn: "Prompt Engineering is the skill of communicating with AI effectively. The better your prompt, the better the output. The RISEN framework for prompts: Role ('You are a senior copywriter...'), Instructions ('Write a...'), Steps ('Follow these steps:'), End Goal ('The goal is to...'), Narrowing ('Avoid clichés, keep it under 200 words'). AI shines at: First drafts, Variations (give me 10 versions), Research summaries, Tone transformations, Repurposing. AI fails at: Recent events, specific statistics, brand voice (without training), nuanced judgment.",
+              concepts: [
+                "System Prompt: background instructions that set AI's role and constraints for the whole conversation",
+                "Few-shot prompting: give AI examples of the OUTPUT you want before asking it to generate",
+                "Chained prompting: break complex tasks into steps — each prompt builds on the previous",
+                "Temperature/Creativity: higher temp = more creative (and potentially inaccurate); lower = more factual"
+              ],
+              tasks: [
+                "Write a system prompt for a 'Social Media Content Creator for [Brand]' AI assistant",
+                "Generate 10 Instagram captions using few-shot prompting (give 2 examples first)",
+                "Use Claude to write a 500-word blog draft, then improve it with specific revision prompts",
+                "Build a prompt library in Notion with 20 reusable marketing prompts"
+              ],
+              spicy: "The 'Interview Prompt' technique: Instead of telling AI what to write, have AI INTERVIEW you first. Say: 'Before writing this blog post, ask me 10 questions to understand my perspective, target audience, and key points you should include'. The output is 10x more personalized than generic prompts. This is how top agencies use AI for client work.",
+              refs: [
+                { title: "Learn Prompting — learnprompting.org", type: "Free Course", icon: "🎓" },
+                { title: "OpenAI Prompt Engineering Guide", type: "Docs", icon: "📄" },
+                { title: "Superhuman.ai Newsletter", type: "Newsletter", icon: "📨" },
+                { title: "Ethan Mollick — 'Co-Intelligence' (book)", type: "Book", icon: "📚" }
+              ]
+            },
+            {
+              day: 29, title: "AI Visual Tools: Midjourney, DALL-E, Adobe Firefly", type: "ai",
+              subtitle: "Visual content drives 94% more views. AI has made professional visuals accessible to everyone.",
+              learn: "AI image generation has transformed creative production. Midjourney (via Discord): highest quality, photorealistic and artistic, requires prompt crafting. DALL-E 3 (via ChatGPT): easiest to use, good for conceptual/illustrative work, natural language prompts. Adobe Firefly: commercial-safe (trained on licensed images), integrates with Photoshop/Canva, great for brand work. For marketing use: always maintain brand consistency — use reference images, color palettes, and style references in prompts.",
+              concepts: [
+                "Prompt structure for images: [subject], [action/mood], [style], [lighting], [color palette], [camera angle]",
+                "Style references: adding '--style raw' or referencing photographers/artists changes output dramatically",
+                "Aspect ratios: --ar 9:16 for Reels/Stories, --ar 1:1 for feed posts, --ar 16:9 for YouTube thumbnails",
+                "Commercial use: Midjourney paid plans allow commercial use; DALL-E 3 via API does too"
+              ],
+              tasks: [
+                "Create 5 product/brand visuals using DALL-E 3 in ChatGPT",
+                "Generate a LinkedIn banner using Adobe Firefly",
+                "Create 3 Reel thumbnail style images using Midjourney (Discord)",
+                "Practice iterating: generate → refine prompt → vary → upscale"
+              ],
+              spicy: "Use AI images as a STARTING POINT, not a final product. Generate the concept in Midjourney, then bring it into Canva to add text, your logo, and brand colors. This hybrid workflow produces content that looks professional AND on-brand. Pure AI outputs often look 'generic AI' — adding your brand layer fixes this and maintains authenticity.",
+              refs: [
+                { title: "Midjourney — midjourney.com", type: "Tool", icon: "🎨" },
+                { title: "Adobe Firefly — firefly.adobe.com", type: "Tool", icon: "🎨" },
+                { title: "Kling AI / Runway (AI video)", type: "Tool", icon: "🎬" },
+                { title: "Prompt Hero — prompthero.com (prompt library)", type: "Resource", icon: "🗂️" }
+              ]
+            },
+            {
+              day: 30, title: "Month 1 Capstone: Build a Mini Brand Campaign", type: "review",
+              subtitle: "Prove you can synthesize everything. Build something real.",
+              learn: "Your first capstone combines every skill from Month 1 into a coherent mini-campaign. A real campaign has: A defined audience (persona), A clear message (positioning + copy formula), Content across multiple channels (SEO + social + email), A measurement plan (KPIs). You're not aiming for perfect — you're aiming for COMPLETE. A complete imperfect campaign teaches you more than a perfect incomplete one.",
+              tasks: [
+                "Choose a real or hypothetical brand in a niche you're interested in",
+                "Create a 1-page customer persona",
+                "Write a positioning statement and brand voice guide",
+                "Produce: 1 SEO blog outline, 5 social media posts (2 Instagram, 2 LinkedIn, 1 YouTube title), 1 email subject line + preview",
+                "Generate 3 AI visuals using DALL-E or Midjourney",
+                "Define 5 KPIs and how you would track them",
+                "Present everything as a PDF deck — this is your first portfolio piece"
+              ],
+              spicy: "Present your capstone as if pitching it to a real client. Use a Notion page or Canva presentation. Format matters — a well-presented average strategy beats a brilliant strategy presented as bullet points in an email. Start developing your presentation skill NOW. It is the #1 difference between a ₹30,000/month marketer and a ₹3,00,000/month marketer.",
+              refs: [
+                { title: "Canva Presentation Templates", type: "Tool", icon: "🎨" },
+                { title: "Notion — notion.so", type: "Tool", icon: "📋" },
+                { title: "HubSpot Marketing Campaign Template", type: "Template", icon: "📋" },
+                { title: "'Good Strategy / Bad Strategy' — Richard Rumelt", type: "Book", icon: "📚" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 2, title: "Paid Advertising & Analytics", color: "m2", dot: "dot-m2",
+      weeks: [
+        {
+          id: 5, title: "Google Ads Mastery", days: [
+            { day: 31, title: "Google Ads Account Structure & Campaign Types", type: "tool", subtitle: "Google Ads is an intent-based platform — you appear when someone is actively searching.", learn: "Google Ads account structure: Account → Campaigns → Ad Groups → Ads. Each layer has its own settings and budget. Campaign types: Search (text ads on Google search results), Display (image/text banners on Google partner sites), Shopping (product listings for ecommerce), Video (YouTube ads), Performance Max (AI-driven cross-channel). Choose campaign type based on business goal: awareness = Display/Video, leads/sales = Search, ecommerce = Shopping/PMax.", concepts: ["Search: captures existing demand — people looking for your product RIGHT NOW", "Display: creates demand — reaches people before they search", "Quality Score: higher QS = lower CPC for same position", "Campaign budget: daily budget is a guideline, not a hard cap — Google can spend up to 2x on high-traffic days"], tasks: ["Create a Google Ads account and navigate all sections", "Set up a Search campaign with 3 ad groups (one keyword theme per group)", "Explore competitor ads using Google Ads Transparency Center"], spicy: "The biggest Google Ads mistake: putting all keywords in one ad group. This destroys Quality Score because the ad can't be perfectly relevant to every keyword. Rule: one tight theme per ad group, 10-20 closely related keywords max. Higher relevance = higher QS = LOWER cost per click. You literally pay less for better targeting.", refs: [{ title: "Google Skillshop — Google Ads Certification", type: "Free Course", icon: "🎓" }, { title: "Google Ads Help Center", type: "Docs", icon: "📄" }, { title: "Optmyzr Blog — Google Ads Tips", type: "Blog", icon: "📰" }, { title: "Aaron Young — 'Google Ads Expert' YouTube", type: "YouTube", icon: "▶️" }] },
+            { day: 32, title: "Search Campaigns: Setup, Keywords & Extensions", type: "tool", subtitle: "Search ads are the closest thing to a money-printing machine when done right.", learn: "Responsive Search Ads (RSAs): you provide 15 headlines + 4 descriptions, Google tests combinations. Ad Extensions (now 'Assets') expand your ad for free — more screen space, more CTR. Essential extensions: Sitelinks (extra links to pages), Callouts (unique selling points), Structured Snippets (product/service categories), Call Extension (phone number), Location Extension (address). Each extension can increase CTR by 5-20%.", concepts: ["RSA pinning: pin critical messages to specific positions (position 1 headline should always be keyword-rich)", "Ad strength: Excellent > Good > Poor — Google rates your ad combinations", "Ad relevance: headline must contain or closely match the search query", "Destination URL: must match what the headline promises — mismatch = high bounce rate"], tasks: ["Write 15 headlines and 4 descriptions for a digital marketing service ad", "Add 5 types of ad extensions to your campaign", "Review Ad Preview tool to see how your ad looks on mobile vs desktop"], spicy: "Pin your #1 headline position to your primary keyword. Despite Google recommending you don't pin, their 'optimization' sometimes shows weak headlines in the most important position. By pinning the keyword-focused headline to position 1, you guarantee your ad always shows maximum relevance — which directly impacts Quality Score and CPC.", refs: [{ title: "Google Ads Help — Responsive Search Ads", type: "Docs", icon: "📄" }, { title: "Miles Beckler Google Ads YouTube", type: "YouTube", icon: "▶️" }, { title: "WordStream Blog", type: "Blog", icon: "📰" }, { title: "Adalysis (Ad testing tool)", type: "Tool", icon: "🔧" }] },
+            { day: 33, title: "Keyword Match Types, Negatives & Bidding", type: "project", subtitle: "Match types control who sees your ads. Wrong match types = wasted budget.", learn: "Match types determine which searches trigger your ads. Broad Match: widest reach, Google shows ads for related queries (often irrelevant). Phrase Match ['keyword']: shows for searches containing your phrase in order. Exact Match [keyword]: shows only for that exact query (or close variants). In 2025, Google has made broad match smarter with AI — it now works better than before BUT still needs tight negative keyword management. Bidding strategies: Manual CPC (full control), Enhanced CPC (Google adjusts bids), Target CPA (Google targets specific cost per conversion), Target ROAS (Google targets specific revenue per ad spend), Maximize Conversions.", concepts: ["Negative keywords: queries you NEVER want to trigger your ads — critical for preventing wasted spend", "Search Term Report: shows the ACTUAL queries that triggered your ads — mine it for negatives and new keywords weekly", "Bid adjustments: increase/decrease bids for device, location, time of day, audience", "Smart Bidding requires conversion data — need minimum 30-50 conversions/month to work effectively"], tasks: ["Build a negative keyword list of 50 irrelevant terms for a marketing agency campaign", "Set up a Target CPA campaign after 30+ conversion history", "Review the Search Terms report and add 20 negatives"], spicy: "Build 'Negative Keyword Lists' at the account level and apply to ALL campaigns. Common examples: 'free', 'cheap', 'DIY', 'jobs', 'salary', competitor names (unless you're targeting them). Shared negative lists save hours of repetitive work across all campaigns and can reduce wasted spend by 15-30% overnight.", refs: [{ title: "Google — Keyword Match Types Guide", type: "Docs", icon: "📄" }, { title: "Negative Keyword Tool — WordStream", type: "Tool", icon: "🔧" }, { title: "Savvy Revenue — PPC Blog", type: "Blog", icon: "📰" }, { title: "PPC Town Hall (podcast/YouTube)", type: "Resource", icon: "▶️" }] },
+            { day: 34, title: "PPC Copywriting: Headlines, Descriptions & CTAs", type: "project", subtitle: "You have 30 characters to grab attention and 90 to close the deal.", learn: "Google Ads copywriting is the tightest form of copywriting — headline limit is 30 characters, description 90. Every word earns its place. Top-performing headline types: keyword mirroring (include the exact search query), benefit-driven ('Scale Your Business Fast'), question-based ('Looking for [Service]?'), number-specific ('Save 40% on Digital Marketing'), urgency ('Limited Spots — Apply Now'). The description: expand on the headline benefit, address an objection, clear CTA.", concepts: ["DKI (Dynamic Keyword Insertion): automatically inserts searcher's keyword into headline — {KeyWord:Default Text}", "Capitalize first letter of each word in headlines — higher CTR (it's how users naturally scan)", "CTA in description: 'Get Free Quote', 'Start Free Trial', 'Book Discovery Call' — specific beats generic", "Mobile-specific ads: shorter, punchier, click-to-call focused"], tasks: ["Write 15 headlines for 3 different ad groups (45 total)", "Apply DKI to one ad group and compare CTR over 7 days", "Research competitor ad copy using Google Ads Transparency Center"], spicy: "The best-converting Google Ads don't SELL — they QUALIFY. Write copy that pre-qualifies your best customers AND deters bad fits. 'For serious entrepreneurs investing ₹1L+ in growth' will have lower CTR but massively higher lead quality. This trick reduces wasted ad spend and sales time. Write for your BEST customer, not everyone.", refs: [{ title: "Google Ads Transparency Center", type: "Free Tool", icon: "🔧" }, { title: "Optmyzr Ad Copy Analyzer", type: "Tool", icon: "🔧" }, { title: "Klientboost Blog — PPC Copywriting", type: "Blog", icon: "📰" }, { title: "Wordstream — Ad Copy Best Practices", type: "Guide", icon: "📖" }] },
+            { day: 35, title: "Quality Score, Ad Rank & Landing Page Experience", type: "project", subtitle: "Quality Score is how Google grades you — better grade = lower cost.", learn: "Quality Score (1-10) is Google's rating of your ad's relevance and quality. It affects Ad Rank (your position) and CPC (what you pay). Three components: Expected CTR (how likely someone will click), Ad Relevance (how closely your ad matches the intent), Landing Page Experience (how relevant and useful your landing page is). A QS of 7+ gives you a discount vs a QS of 3 which charges you a premium. Small QS improvements compound dramatically over months of spend.", concepts: ["Ad Rank = Max Bid × Quality Score × Expected Impact of Extensions", "You can rank ABOVE a higher bidder if your QS is significantly better", "Landing page experience: fast loading, relevant content, easy to navigate, clear CTA", "Historical QS: Google remembers your account's past performance — consistent quality builds account authority"], tasks: ["Check Quality Scores across all keywords in your account", "Fix any QS < 5 keywords by improving ad relevance and landing page alignment", "Create a dedicated landing page for ONE ad group and measure QS improvement"], spicy: "QS is calculated per keyword, per match type, per device — this means your keyword could have QS 8 on desktop and QS 4 on mobile. If your landing page isn't mobile-optimized, you're paying a 'mobile penalty' on half your traffic. Run your landing page through Google's Mobile-Friendly Test. One afternoon of mobile optimization can drop CPCs by 20-40%.", refs: [{ title: "Google Quality Score Guide", type: "Docs", icon: "📄" }, { title: "Google Mobile-Friendly Test", type: "Free Tool", icon: "🔧" }, { title: "Unbounce Landing Page Builder", type: "Tool", icon: "🔧" }, { title: "Landing Page Optimization Guide — Unbounce", type: "Guide", icon: "📖" }] },
+            { day: 36, title: "Google Display Network & Remarketing Campaigns", type: "tool", subtitle: "Most people who visit your site never come back. Remarketing brings them back.", learn: "Google Display Network (GDN) reaches 90% of internet users across 2M+ websites. Display works for: brand awareness, remarketing, launching new products. Remarketing shows ads to people who previously visited your website — the most high-intent audience you have. Audience types: Site visitors (all), Page visitors (specific page), Cart abandoners, Customer lists (upload email list), Similar audiences (similar to your converters).", concepts: ["Frequency capping: limit impressions per user per day — too many = banner blindness + annoyance", "Responsive Display Ads (RDA): provide headlines, descriptions, images — Google auto-generates combinations", "RLSA (Remarketing Lists for Search Ads): add past visitors as a bid modifier on Search campaigns", "View-through conversion: counted when someone sees (not clicks) your display ad, then converts later"], tasks: ["Install Google Tag and build a Remarketing audience of site visitors", "Create a remarketing campaign with different messages for: page viewers, blog readers, cart abandoners", "Build a responsive display ad with 5 images, 5 headlines, 5 descriptions"], spicy: "The most profitable remarketing segment is people who visited your PRICING or CONTACT page but didn't convert. These people showed INTENT. Create a specific campaign for them with a different angle — social proof, objection-handling, or a time-limited offer. This segment typically converts at 3-5x the rate of general remarketing.", refs: [{ title: "Google Display Network Overview", type: "Docs", icon: "📄" }, { title: "Hanapin Marketing — PPC Hero Blog", type: "Blog", icon: "📰" }, { title: "Canva — Display Ad Templates", type: "Tool", icon: "🎨" }, { title: "AdEspresso Blog", type: "Blog", icon: "📰" }] },
+            { day: 37, title: "Google Ads Reporting & Optimization Checklist", type: "review", subtitle: "Data without action is just noise. Optimization is how you turn spend into profit.", learn: "Weekly Google Ads optimization checklist: Review Search Terms Report (add negatives, mine for new keywords), Check Quality Scores (fix anything under 6), Review Device performance (adjust mobile bids if needed), Check Ad strength and pause any 'Poor' ads, Review Auction Insights (are competitors encroaching?), Check budget pacing (are you spending evenly or front-loaded?), Review landing page conversion rates by campaign.", tasks: ["Run through the 7-point weekly optimization checklist on a live or demo account", "Build a weekly/monthly reporting template in Google Sheets or Looker Studio", "Identify the top 3 wasted spend areas in a test account and recommend fixes", "Write a 'campaign health' report as if presenting to a client"], spicy: "The Auction Insights report is one of the most powerful and most ignored reports in Google Ads. It shows you EXACTLY which competitors are bidding on your same keywords, their impression share, and position above rate. If a new competitor appears, they may have launched a new campaign — perfect intelligence for adjusting your bids and messaging.", refs: [{ title: "Google Ads Optimization Checklist — WordStream", type: "Guide", icon: "📖" }, { title: "Looker Studio Templates for Google Ads", type: "Template", icon: "📋" }, { title: "Optmyzr PPC Management Tool", type: "Tool", icon: "🔧" }, { title: "Google Ads Performance Grader", type: "Free Tool", icon: "🔧" }] }
+          ]
+        },
+        {
+          id: 6, title: "Meta Ads (Facebook & Instagram)", days: [
+            { day: 38, title: "Meta Business Suite & Ads Manager Overview", type: "tool", subtitle: "Meta Ads is the world's most powerful interest and behavior targeting platform.", learn: "Meta Ads Manager is where you create and manage ads across Facebook, Instagram, Messenger, and WhatsApp. The ecosystem: Meta Business Suite (manage pages + accounts), Ads Manager (create/manage campaigns), Meta Business Manager (manage access for team/agency), Meta Pixel (tracking tag on website), Meta Events Manager (manage conversion events). Understanding the structure: Campaign (objective) → Ad Set (audience + budget + placement) → Ad (creative + copy).", tasks: ["Create a Meta Business Manager account and connect your Facebook page", "Set up Meta Pixel on a website using Google Tag Manager", "Navigate all sections of Ads Manager — create a draft campaign without publishing"], spicy: "Always use a Business Manager account, NEVER run ads from a personal account. Business Manager accounts are more secure, allow team access, and if one ad account gets restricted (it happens to everyone eventually), you can create another within the Business Manager. Personal ad accounts get permanently banned with no recovery.", refs: [{ title: "Meta Blueprint Free Courses", type: "Free Course", icon: "🎓" }, { title: "Jon Loomer — Meta Ads Blog", type: "Blog", icon: "📰" }, { title: "Ben Heath YouTube — Meta Ads", type: "YouTube", icon: "▶️" }, { title: "Meta Ads Library", type: "Free Tool", icon: "🔧" }] },
+            { day: 39, title: "Campaign Objectives: Awareness, Traffic, Leads, Sales", type: "project", subtitle: "Choosing the wrong objective is the #1 mistake in Meta Ads. Algorithm optimizes for what you ask.", learn: "Meta's campaign objectives are divided into: Awareness (Reach, Brand Awareness — for top of funnel), Consideration (Traffic, Engagement, Video Views, Lead Generation, Messages — for middle funnel), Conversion (Sales, Store Traffic — for bottom funnel). CRITICAL: if you choose Traffic, Meta will find people who click links. If you choose Sales (Conversions), Meta will find people who BUY. Always choose the objective closest to your actual goal — even if CPC is higher, CPP (cost per purchase) is lower.", tasks: ["Create one campaign each for: Traffic, Lead Generation, and Sales objectives", "Compare CPM across all three objectives for the same audience", "Set up a Lead Gen form with 3 custom questions for a service business"], spicy: "The most expensive mistake in Meta Ads: using Traffic objective to 'save money on CPM' when your real goal is sales. Meta's Traffic objective optimizes for link clickers — who are often curious but rarely buyers. The Sales objective costs more per click but finds people who have purchase behavior patterns. Test it: same budget, same creative, Traffic vs Sales objective. Sales wins almost always.", refs: [{ title: "Meta Ads Objectives Guide", type: "Docs", icon: "📄" }, { title: "Jon Loomer Advanced Meta Ads", type: "Blog", icon: "📰" }, { title: "Foxwell Digital Newsletter", type: "Newsletter", icon: "📨" }, { title: "Cody Plofker — Meta Ads YouTube", type: "YouTube", icon: "▶️" }] },
+            { day: 40, title: "Audience Targeting: Core, Custom & Lookalike Audiences", type: "project", subtitle: "The audience is the variable that has the highest leverage on ad performance.", learn: "Three audience types in Meta: Core Audiences (interest, behavior, demographic targeting), Custom Audiences (retargeting people who've interacted with you), Lookalike Audiences (finding new people similar to your best customers). Building your audience stack: Start with LAL (Lookalike) of purchasers for cold traffic, retarget website visitors/video viewers/IG followers for warm traffic, retarget add-to-carts/initiates checkout for hot traffic.", concepts: ["Warm audience = highest ROAS; Cold = more scale potential", "1% Lookalike: most similar to source; 5-10%: broader, more reach", "Custom audience from customer list: upload emails → Meta matches to profiles", "Engagement audiences: people who watched 75% of a video, commented, saved a post — extremely warm"], tasks: ["Build a Custom Audience from website visitors (pixel-based)", "Create a 1% Lookalike of your highest-value customers", "Segment retargeting audiences by funnel stage: viewers → clickers → add-to-carts → purchasers"], spicy: "The most underused Meta audience: people who watched 75%+ of your organic videos. These people self-selected as highly interested in your content. Create a Video Views campaign first (cheap), use organic video to build this audience, then retarget them with an offer. Cost per conversion from this audience is often 50-70% cheaper than cold traffic.", refs: [{ title: "Meta Audience Insights Tool", type: "Tool", icon: "🔧" }, { title: "AdEspresso Facebook Ads Guide", type: "Guide", icon: "📖" }, { title: "Andrew Hubbard — Facebook Ads YouTube", type: "YouTube", icon: "▶️" }, { title: "Split Testing Guide — Meta", type: "Docs", icon: "📄" }] },
+            { day: 41, title: "Ad Formats: Image, Video, Carousel, Stories, Reels", type: "project", subtitle: "Creative is the most important variable in Meta Ads in 2025.", learn: "Meta Ad formats and their strengths: Single Image: simple, fast to produce, best for direct offers. Video: highest engagement, tells stories, best for cold audiences. Carousel: multiple products/benefits, interactive, good for ecommerce. Collection: immersive shopping experience with cover image/video + product grid. Stories/Reels: vertical format, native feel, huge reach for discovery. In 2025, video and UGC-style content dramatically outperforms polished studio ads — authenticity beats production value.", tasks: ["Create one ad in each format: image, video (even phone-recorded), carousel (3 slides)", "Study 5 UGC (User Generated Content) style ads in your niche", "Design a Reel-format ad (9:16 ratio) — 15-30 seconds with text overlay hook"], spicy: "The best-performing Meta ad creative in 2025 looks like an organic post — not an ad. Ads that look 'native' to the feed (UGC, selfie-style, unpolished) get significantly higher CTRs because they don't trigger 'ad blindness'. The ultimate creative test: would this stop you while scrolling your own feed? If yes, run it.", refs: [{ title: "Meta Creative Hub", type: "Tool", icon: "🎨" }, { title: "Attic Salt — Creative Testing Framework", type: "Blog", icon: "📰" }, { title: "Motion.app (creative analytics)", type: "Tool", icon: "🔧" }, { title: "Creative OS — ad templates", type: "Resource", icon: "🗂️" }] },
+            { day: 42, title: "Meta Ad Copywriting: Primary Text, Headlines & CTAs", type: "project", subtitle: "Good creative stops the scroll. Good copy creates the click.", learn: "Meta ad copy structure: Hook (first 2 lines visible without 'See More'), Body (expand on the hook, address pain, present solution), Social Proof (numbers, testimonials, results), CTA (specific and urgent). Short copy (1-3 lines) works for warm audiences who know you. Long copy works for cold audiences who need more convincing. Test both. The hook is the most critical element — 80% of people read ONLY the hook.", tasks: ["Write 3 versions of ad copy: short (50 words), medium (100 words), long (200 words) for the same offer", "Create a copy swipe file — screenshot 20 high-performing ads from Meta Library", "A/B test two hooks for the same ad (keep body identical)"], spicy: "Use 'Micro-Stories' as your ad hook — a 2-3 sentence story that immediately resonates with your target customer. 'I used to spend 40 hours/week on content that nobody read. Then I built this system. Now I create 30 days of content in 3 hours.' This hook is relatable, creates curiosity, and promises transformation. Micro-stories consistently outperform generic benefit headlines.", refs: [{ title: "Copy Hackers Facebook Ads Copy Guide", type: "Guide", icon: "📖" }, { title: "Joanna Wiebe — Copy Hackers Blog", type: "Blog", icon: "📰" }, { title: "Meta Ads Library Analysis", type: "Tool", icon: "🔧" }, { title: "'Copywriting Secrets' — Jim Edwards", type: "Book", icon: "📚" }] },
+            { day: 43, title: "Budget, Bidding & Scaling Strategies", type: "project", subtitle: "Scaling is not increasing budget. Scaling is protecting ROAS while increasing spend.", learn: "Scaling strategies: Horizontal scaling = duplicate winning ad sets with different audiences (more reach, same CPC). Vertical scaling = increase budget on winning ad sets (risk: algorithm reset, cost increase). The 20% rule: increase budget by max 20% every 48-72 hours to avoid algorithm disruption. Campaign Budget Optimization (CBO) vs Ad Set Budget Optimization (ABO): CBO gives Meta control, ABO gives you control. Testing phase: ABO for testing. Scaling phase: CBO for efficiency.", tasks: ["Build a scaling SOP: when to scale, by how much, and what metrics trigger scaling", "Set up automated rules: pause ad sets with CPA > 2x target; increase budget by 20% if CPA < 0.8x target", "Model a campaign: if ₹10,000/day spend at 3x ROAS → what's the monthly revenue projection?"], spicy: "The '3-2-2 Testing Method' from Andrew Foxwell: 3 audiences, 2 creatives, 2 copy variants in one CBO campaign. This gives you 12 combinations to test with minimal wasted spend. The winners from this test get moved to a dedicated scaling campaign. This systematic approach to testing is how 8-figure D2C brands find their winning combinations.", refs: [{ title: "Foxwell Digital — Scaling Guide", type: "Blog", icon: "📰" }, { title: "Common Thread Collective Blog", type: "Blog", icon: "📰" }, { title: "Triple Whale Analytics", type: "Tool", icon: "🔧" }, { title: "Taylor Holiday — Meta Scaling YouTube", type: "YouTube", icon: "▶️" }] },
+            { day: 44, title: "Meta Pixel Setup, Events & Conversions API", type: "tool", subtitle: "Without proper tracking, you're flying blind. With it, you have a competitive advantage.", learn: "The Meta Pixel is JavaScript code on your website that tracks actions (page views, add-to-cart, purchases). Standard Events: PageView, ViewContent, AddToCart, InitiateCheckout, Purchase, Lead, CompleteRegistration. Conversions API (CAPI): server-side tracking that works independent of browser — bypasses iOS 14+ privacy restrictions and ad blockers. In 2025, CAPI is essential — browser-based tracking misses 30-40% of conversions without it.", tasks: ["Install Meta Pixel via Google Tag Manager", "Set up standard events on key pages: product view, cart, checkout, purchase", "Configure Conversions API via your ecommerce platform (Shopify, WooCommerce) or natively in Meta", "Verify in Events Manager that both browser and server events are firing"], spicy: "Event Match Quality (EMQ) score in Meta Events Manager is your tracking health score (0-10). A score above 7 means Meta can effectively match your conversions to real user profiles, enabling much better ad optimization. To improve EMQ: add First Name, Last Name, Phone, Email in your CAPI payload. Higher EMQ = better optimization = lower CPAs.", refs: [{ title: "Meta Pixel Setup Guide", type: "Docs", icon: "📄" }, { title: "Stape.io — CAPI without code", type: "Tool", icon: "🔧" }, { title: "Measureschool — GTM Meta Pixel Tutorial", type: "YouTube", icon: "▶️" }, { title: "Meta Events Manager", type: "Tool", icon: "🔧" }] }
+          ]
+        },
+        {
+          id: 7, title: "Email Marketing & Automation", days: [
+            { day: 45, title: "Email Marketing Fundamentals: Why Email Dominates", type: "tool", subtitle: "Email has $36 ROI for every $1 spent. It's still the highest-ROI marketing channel.", learn: "Email marketing is the only marketing channel where you OWN the audience. Social media platforms can change algorithms, reduce reach, or ban your account. Your email list is a direct line to your audience, always. Key metrics: Open Rate (% of recipients who open), Click Rate (% who click a link), Conversion Rate (% who complete a desired action), Bounce Rate (undeliverable emails), Unsubscribe Rate (% who opt-out — target below 0.2%). Deliverability = getting into the inbox, not spam.", concepts: ["SPF, DKIM, DMARC: email authentication records that prevent your emails going to spam", "Sender reputation: ISPs (Gmail, Outlook) score your sending domain — protect it by maintaining clean lists", "List hygiene: remove unengaged subscribers every 90 days — improves deliverability", "GDPR/CAN-SPAM: always require explicit consent, include physical address, provide easy unsubscribe"], tasks: ["Set up Mailchimp or Brevo (free plans)", "Import your contact list (or build from scratch)", "Send a test email and check: subject, preview text, mobile rendering, links, unsubscribe button"], spicy: "Most email marketers obsess over open rates but ignore the 'reply rate'. Campaigns that encourage replies (ask a genuine question, make it conversational) signal to Gmail that your emails are valued. This DRAMATICALLY improves deliverability — Gmail filters based on engagement. Try ending one email per month with 'hit reply and let me know'. Watch your inbox placement improve.", refs: [{ title: "Mailchimp — Free Plan", type: "Tool", icon: "📧" }, { title: "Brevo (formerly Sendinblue)", type: "Tool", icon: "📧" }, { title: "Really Good Emails — inspiration", type: "Resource", icon: "🗂️" }, { title: "'Email Marketing Rules' — Chad White", type: "Book", icon: "📚" }] },
+            { day: 46, title: "List Building Strategies & Lead Magnets", type: "project", subtitle: "Your email list is your most valuable marketing asset. Build it with intention.", learn: "A lead magnet is something valuable you give for free in exchange for an email address. High-converting lead magnets solve ONE specific problem in 5 minutes or less. Types: Checklists ('10-Point SEO Checklist'), Templates ('Copy-Paste Email Templates'), Guides ('Beginner's Guide to Facebook Ads'), Mini-Courses ('3-Day Email Marketing Challenge'), Free Tools (ROI Calculator), Webinars, Challenges. The better the lead magnet, the easier list building becomes.", tasks: ["Create one lead magnet: a checklist or template in Canva (design it beautifully)", "Build an opt-in landing page using Mailchimp, Brevo, or ConvertKit free plan", "Set up a double opt-in confirmation email (reduces spam signups)", "Embed opt-in form on a blog post and social media bio link"], spicy: "The most underused lead magnet type: a 'Resource Library' — a private page with 10+ templates, guides, and tools organized by topic. It converts at 3-5x the rate of a single guide because it feels like joining an exclusive resource hub, not just downloading one thing. Build it once, keep adding to it, and it compounds in value over time.", refs: [{ title: "ConvertKit Free Plan", type: "Tool", icon: "📧" }, { title: "Canva Lead Magnet Templates", type: "Resource", icon: "🎨" }, { title: "Landing Page Builders: Carrd.co (free)", type: "Tool", icon: "🔧" }, { title: "Nathan Barry — ConvertKit Blog", type: "Blog", icon: "📰" }] },
+            { day: 47, title: "Email Sequences: Welcome, Nurture & Sales Flows", type: "project", subtitle: "Automated sequences work while you sleep. Build them once, profit forever.", learn: "Email sequences are automated series triggered by user actions. Welcome Series (5-7 emails): most opened emails you'll ever send — deliver lead magnet, introduce brand story, share best content, make soft offer, make hard offer. Nurture Sequence: educate and build trust over 2-4 weeks. Sales Sequence: direct selling with urgency and proof. Abandon Cart Sequence (ecommerce): 3 emails — reminder, social proof, urgency. The open rate of email 1 in a welcome series averages 50-60% — use it wisely.", tasks: ["Write a 5-email welcome sequence for a digital marketing course", "Map the logic: trigger (lead magnet download) → Email 1 (delivery) → wait 1 day → Email 2... etc", "Set up the automation in your email tool"], spicy: "The '7-11-4 Rule' (Google's Zero Moment of Truth): buyers need 7 hours of content, 11 touchpoints, across 4 locations before they buy. Your email sequence is how you systematically accumulate those touchpoints. Don't sell in email 1. Build trust first. Email sequences that start with value and sell LATER consistently outperform sequences that lead with the offer.", refs: [{ title: "Klaviyo Email Automation", type: "Tool", icon: "📧" }, { title: "Active Campaign — Automation Platform", type: "Tool", icon: "🔧" }, { title: "Good Email Copy — inspiration", type: "Resource", icon: "🗂️" }, { title: "'Invisible Selling Machine' — Ryan Deiss", type: "Book", icon: "📚" }] },
+            { day: 48, title: "Subject Lines, Preview Text & Open Rate Optimization", type: "project", subtitle: "If they don't open it, nothing else matters.", learn: "Subject line is 90% of your email's success. Best-performing subject line types: Curiosity ('I can't believe this worked...'), Personalization ('[First name], quick question'), Numbers and specifics ('3 emails that made ₹1L'), Controversy ('Why I deleted 5,000 subscribers'), Urgency ('Closes tonight: 60% off'). Preview text (the 85 characters after the subject in inbox): treat it as a second subject line, not filler. Avoid: ALL CAPS, too many emojis, spammy words ('FREE!!!', 'MAKE MONEY').", tasks: ["Write 20 subject lines for the same email using 5 different formulas", "A/B test two subject lines in Mailchimp — analyze open rate difference", "Build a swipe file of 50 great subject lines from emails you've received"], spicy: "Use ellipsis (...) at the end of your subject line strategically: 'I almost quit digital marketing...' — the incomplete thought creates a COMPULSION to open. Also, 'Re:' at the start of a subject line (making it look like a reply to a previous conversation) increases open rates by 30-40% because it triggers pattern recognition. Use this sparingly — once and it's brilliant, twice and people feel tricked.", refs: [{ title: "Mailchimp Subject Line Best Practices", type: "Docs", icon: "📄" }, { title: "CoSchedule Email Subject Line Tester", type: "Free Tool", icon: "🔧" }, { title: "Send Check It — Email Preview", type: "Tool", icon: "🔧" }, { title: "Email on Acid — Testing Tool", type: "Tool", icon: "🔧" }] },
+            { day: 49, title: "Email Design, Copy Structure & Mobile Optimization", type: "project", subtitle: "60% of emails are opened on mobile. Design for the smallest screen first.", learn: "Email design principles: Single-column layout (renders correctly on all devices), Maximum width 600px, Minimum font size 14px on mobile, Buttons at least 44px tall (easy to tap), Alt text on all images (many email clients block images by default). Plain text emails: often outperform designed emails for personal/relationship-focused messages because they feel more like a real email from a real person. HTML templates: best for newsletters, promotions, transactional emails.", tasks: ["Create an email template in Mailchimp: header, body sections, CTA button, footer", "Send test emails to yourself on mobile and desktop — check rendering", "Write a plain-text version of a promotional email and compare to HTML version"], spicy: "The 'Fake Plain Text' technique: send HTML emails that LOOK like plain text. No flashy headers, no images, just text and a simple link. These feel personal and intimate. Open rates and click rates are frequently 20-40% higher than designed emails for the same offer. The psychology: it feels like a personal email from a friend, not a mass campaign.", refs: [{ title: "Really Good Emails — design inspiration", type: "Resource", icon: "🗂️" }, { title: "Email on Acid — rendering test", type: "Tool", icon: "🔧" }, { title: "Litmus — email testing platform", type: "Tool", icon: "🔧" }, { title: "Campaign Monitor Email Design Guide", type: "Guide", icon: "📖" }] },
+            { day: 50, title: "Segmentation, Tagging & Personalization", type: "project", subtitle: "Sending the right message to the right person is worth 10x more than sending everything to everyone.", learn: "Email segmentation = dividing your list into groups based on shared characteristics and sending tailored messages. Segmentation types: Demographic (job, location, company size), Behavioral (clicked this link, visited this page, bought this product), Engagement (active last 30/60/90 days), Lifecycle Stage (new subscriber, repeat buyer, churned customer), Interests (tagged by lead magnet downloaded). Personalization goes beyond [first_name] — include personalized content blocks based on behavior.", tasks: ["Build 3 segments: new subscribers (<30 days), engaged (opened last 3 emails), inactive (not opened in 90 days)", "Create a re-engagement campaign for inactive subscribers with a subject like 'Should I remove you?'", "Set up tags based on link clicks (clicked 'SEO' link → tag as 'SEO Interested')"], spicy: "The 'Dead List' revive sequence: before deleting inactive subscribers (a common but wasteful practice), run a 3-email 'last chance' campaign: Email 1: 'Are you still there?', Email 2: 'I'm about to remove you...', Email 3: 'This is your last email from me unless...' This sequence typically re-engages 15-25% of 'dead' subscribers and improves your sending reputation by removing non-engagers.", refs: [{ title: "Klaviyo Segmentation Guide", type: "Guide", icon: "📖" }, { title: "ConvertKit Tags and Segments", type: "Docs", icon: "📄" }, { title: "Brennan Dunn — Personalization at Scale", type: "Blog", icon: "📰" }, { title: "Smart Passive Income Email Marketing", type: "Resource", icon: "📰" }] },
+            { day: 51, title: "Tools Deep Dive: Mailchimp, Brevo, ConvertKit, Klaviyo", type: "tool", subtitle: "Choose your email platform like choosing a business partner — it'll grow with you.", learn: "Platform comparison: Mailchimp: best for beginners, good free plan (500 contacts), limited automation on free. Brevo (Sendinblue): unlimited contacts on free, limits on sends/day, great automation, GDPR-friendly. ConvertKit: creator-focused, excellent automation/tagging, best for content creators and info product sellers. Klaviyo: ecommerce powerhouse, deep Shopify integration, predictive analytics, starts at $45/month. ActiveCampaign: most powerful automation, CRM built-in, best for B2B SaaS.", tasks: ["Create accounts on Mailchimp (free) and Brevo (free) — compare UIs", "Build the same 3-email welcome sequence in both platforms", "Evaluate: which would you choose for an ecommerce brand? Which for a B2B consultant?"], spicy: "Migrating email platforms is painful (and often causes deliverability dips). Choose a platform that can grow with you. If you're building any kind of serious business, start with ConvertKit or Klaviyo, not Mailchimp. Mailchimp is great for newsletters but its automation is limited. The cost difference is ₹500-1000/month — the capability difference is massive.", refs: [{ title: "ConvertKit.com", type: "Tool", icon: "📧" }, { title: "Klaviyo.com", type: "Tool", icon: "📧" }, { title: "Brevo.com (free plan)", type: "Tool", icon: "📧" }, { title: "Email Tool Tester Comparison", type: "Resource", icon: "📊" }] }
+          ]
+        },
+        {
+          id: 8, title: "Analytics, Tracking & Data Literacy", days: [
+            { day: 52, title: "Google Analytics 4: Setup, Properties & Data Streams", type: "tool", subtitle: "GA4 is your single source of truth for understanding how users behave on your site.", learn: "GA4 is Google's next-generation analytics platform. Unlike Universal Analytics (UA), GA4 is event-based — every user interaction is an event. This makes it more flexible and powerful. Data Streams: website stream, iOS app stream, Android app stream — all feed into one property. Key difference from UA: no Bounce Rate (replaced by Engagement Rate), no Sessions the same way, everything is an Event.", tasks: ["Create GA4 property → add data stream → install via GTM", "Enable Enhanced Measurement: scroll depth, file downloads, video engagement, outbound clicks", "Explore all 4 report categories: Reports, Explore, Advertising, Configure"], spicy: "Create a custom definition for your business immediately: if you're a SaaS, track 'free_trial_start' as a key event. If you're a blog, track 'scroll_depth_90' and 'time_on_page_5min'. GA4 out-of-the-box is generic. The first marketer to add relevant custom events has a massive analytical advantage over competitors who only use default tracking.", refs: [{ title: "Google Analytics 4 Documentation", type: "Docs", icon: "📄" }, { title: "Analytics Mania — GA4 Tutorials", type: "YouTube", icon: "▶️" }, { title: "Measure School — GA4 Full Course", type: "YouTube", icon: "▶️" }, { title: "GA4 Demo Account (Google)", type: "Free Resource", icon: "🔧" }] },
+            { day: 53, title: "GA4 Events, Goals & Conversions Configuration", type: "tool", subtitle: "Tracking without goals is like navigating without a destination.", learn: "GA4 Events: Automatically collected (page_view, scroll, first_visit), Enhanced measurement (video plays, downloads), Recommended events (purchase, sign_up, login), Custom events (anything you define). Key Events (previously 'conversions'): mark your most important events as Key Events to see them in reports and optimize ad campaigns. Setting up via GTM: create custom HTML/JS tags that fire events based on user actions (button clicks, form submits, scroll depth).", tasks: ["Mark 'purchase', 'lead_form_submit', 'newsletter_signup' as Key Events in GA4", "Set up a custom event via GTM: button click tracking on your main CTA", "Build a Funnel Exploration in GA4: Landing Page → Blog → Contact Page → Thank You"], spicy: "Track MICRO-conversions, not just macro-conversions. A micro-conversion is a small action that predicts a future purchase — reading 3 blog posts, watching 60% of a video, clicking the pricing page twice. By tracking these, you can build audiences for retargeting based on intent signals. This is how advanced growth marketers build intent-based funnels.", refs: [{ title: "GTM Event Tracking Guide — Measureschool", type: "YouTube", icon: "▶️" }, { title: "Google Tag Manager Documentation", type: "Docs", icon: "📄" }, { title: "Data Driven U — GA4 Course (Julius)", type: "Course", icon: "🎓" }, { title: "Simmer Newsletter — Analytics", type: "Newsletter", icon: "📨" }] },
+            { day: 54, title: "Reading Traffic, Audience & Acquisition Reports", type: "project", subtitle: "The reports tell a story. Your job is to read it and act on it.", learn: "GA4 Reports structure: Life Cycle reports (Acquisition, Engagement, Monetization, Retention), User reports (Demographics, Technology). Key report: Traffic Acquisition — shows which channels bring traffic. Default Channel Groups: Organic Search, Paid Search, Direct, Organic Social, Email, Referral. Analyze: which channel has highest volume? Highest conversion rate? Best LTV? These questions should drive budget and strategy decisions.", tasks: ["Pull a Traffic Acquisition report for any GA4 property — identify top 3 channels by sessions", "Compare channels by conversion rate: which channel converts users at the highest rate?", "Identify the #1 'Organic Search' landing page and the #1 'Paid Search' landing page"], spicy: "The 'Direct' traffic channel in GA4 is a LIE — it's a catch-all bucket for traffic GA4 can't attribute. Up to 40% of 'Direct' traffic is actually from: dark social (WhatsApp shares, Slack links), misconfigured UTMs, bookmark clicks. To clean this up: implement proper UTM tracking on ALL non-organic traffic and install GA4 properly on every page. Accurate data = better decisions = competitive advantage.", refs: [{ title: "GA4 Demo Account — Google", type: "Free Tool", icon: "🔧" }, { title: "Analytics Mania — GA4 Reports Guide", type: "Blog", icon: "📰" }, { title: "Avinash Kaushik — Occam's Razor Blog", type: "Blog", icon: "📰" }, { title: "'Web Analytics 2.0' — Avinash Kaushik", type: "Book", icon: "📚" }] },
+            { day: 55, title: "Google Search Console: Impressions, Clicks & Position", type: "tool", subtitle: "GSC is your direct communication channel with Google — read it religiously.", learn: "Google Search Console data: Performance Report (queries, pages, countries, devices), Coverage (indexed vs not indexed pages, errors), Core Web Vitals, Sitemaps, URL Inspection. The most powerful SEO report in existence: the Performance Report. Shows exact queries your site appears for (impressions), how many times people clicked (clicks), the average position, and Click-Through Rate (CTR = clicks/impressions × 100).", tasks: ["Connect GA4 and Google Search Console in GA4's Admin settings", "Find your top 10 queries by impressions in GSC", "Identify queries with high impressions but low CTR (< 3%) — these need better title tags", "Find pages ranking position 11-20 — these are your quick SEO wins"], spicy: "Export your GSC data monthly to a Google Sheet and build a trend tracker. Compare: is your average position improving? Is CTR improving for key queries? Are impressions growing? This longitudinal view reveals SEO momentum that you can't see in GA4 alone. Agencies charge thousands per month for this exact analysis. Build it yourself in a few hours.", refs: [{ title: "Google Search Console Help Center", type: "Docs", icon: "📄" }, { title: "GSC Rich Results Test", type: "Free Tool", icon: "🔧" }, { title: "Search Engine Journal — GSC Guide", type: "Guide", icon: "📖" }, { title: "Ahrefs GSC Integration", type: "Tool", icon: "🔧" }] },
+            { day: 56, title: "Data Visualization: Looker Studio Dashboard Basics", type: "tool", subtitle: "Data in a spreadsheet is facts. Data in a dashboard is a story.", learn: "Looker Studio (formerly Google Data Studio) is a free dashboard tool that connects to 800+ data sources. For marketers: connect GA4 + GSC + Google Ads + Meta Ads + Email platform. Build dashboards that tell a story: Summary page (all KPIs at a glance), Channel deep-dives, Conversion funnel visualization, Time comparison (this month vs last month vs last year). Key chart types: Scorecards (single KPIs), Time Series (trends), Tables (detailed data), Geo Maps (location performance).", tasks: ["Create a Looker Studio account — connect GA4 and GSC", "Build a 3-page client dashboard: Overview, SEO Performance, Paid Ads Performance", "Add date range controls so client can explore any time period"], spicy: "In your Looker Studio reports, always include a 'What This Means' text box next to each chart. Raw data confuses clients. An insight statement like 'Organic traffic grew 34% MoM — primarily driven by new blog content ranking for 3 target keywords' is what clients pay for. Transform data into narrative and you become indispensable.", refs: [{ title: "Looker Studio — lookerstudio.google.com", type: "Free Tool", icon: "🔧" }, { title: "Looker Studio Templates Gallery", type: "Templates", icon: "📋" }, { title: "Data Studio School YouTube", type: "YouTube", icon: "▶️" }, { title: "Supermetrics (data connector)", type: "Tool", icon: "🔧" }] },
+            { day: 57, title: "UTM Parameters & Campaign Tracking Setup", type: "tool", subtitle: "Without UTMs, you're guessing where your traffic comes from.", learn: "UTM (Urchin Tracking Module) parameters are tags added to URLs that tell GA4 the exact source of traffic. Five parameters: utm_source (facebook, google, email), utm_medium (cpc, email, social), utm_campaign (campaign name), utm_content (ad variant), utm_term (keyword). Essential for: tracking which email drives traffic, which ad creative converts, which social post generates leads. Build a UTM convention document and make your whole team follow it.", tasks: ["Build a UTM tracker spreadsheet with pre-built UTM link generator", "Tag all links in your next email campaign with UTMs", "Tag all social media bio links and all paid ad destination URLs", "Verify UTMs appear in GA4 Traffic Acquisition report"], spicy: "Never use UTMs on internal links (links within your own site). UTMs on internal links restart the session in GA4, making all conversions appear as 'Direct' traffic and breaking your attribution completely. This is one of the most common GA4 mistakes. UTMs are ONLY for external traffic sources pointing to your site.", refs: [{ title: "Google Campaign URL Builder (free)", type: "Free Tool", icon: "🔧" }, { title: "Terminus UTM Tracker Template", type: "Template", icon: "📋" }, { title: "Analytics Mania UTM Guide", type: "Guide", icon: "📖" }, { title: "Bitly — UTM + link shortening", type: "Tool", icon: "🔧" }] },
+            { day: 58, title: "A/B Testing Fundamentals: Statistical Significance", type: "project", subtitle: "A/B testing is the scientific method applied to marketing. Never trust opinions — test.", learn: "A/B testing (split testing) compares two versions of something to see which performs better. The scientific approach: form a hypothesis, determine sample size needed, run the test, analyze results. Statistical significance (p-value): 95% confidence level means you can be 95% sure the winning variant will continue to outperform. Minimum detectable effect: what % improvement are you trying to detect? Smaller effects need larger sample sizes.", concepts: ["Null hypothesis: 'there is no difference between A and B'", "Don't stop tests early — incomplete tests produce false positives", "Test ONE variable at a time — changing multiple elements makes it impossible to know what caused the result", "Multivariate testing: test multiple elements simultaneously (requires very high traffic)"], tasks: ["Calculate sample size needed for a test with baseline 2% conversion rate and 20% lift goal", "Design an A/B test for a landing page headline — write both variants", "Analyze a concluded A/B test result and make a recommendation"], spicy: "The most common A/B testing mistake is ending tests too early when you see a 'winner'. A test showing 60% confidence is NOT statistically significant. Wait for 95%+ confidence AND make sure both variants have had at least 1,000 visitors each (or 100+ conversions each for conversion rate testing). Premature test-stopping is the #1 cause of 'winning' changes that don't actually lift performance.", refs: [{ title: "Evan Miller — A/B Test Sample Size Calculator", type: "Free Tool", icon: "🔧" }, { title: "Convert.com A/B Testing Guide", type: "Guide", icon: "📖" }, { title: "CXL Institute — Experimentation Course", type: "Course", icon: "🎓" }, { title: "VWO A/B Testing Platform", type: "Tool", icon: "🔧" }] },
+            { day: 59, title: "Building a Complete Marketing Reporting Dashboard", type: "project", subtitle: "A great dashboard turns data into decisions in under 5 minutes.", learn: "A complete marketing dashboard includes: Traffic Overview (total visits, channel breakdown), SEO Performance (organic traffic, top landing pages, GSC position data), Paid Ads (spend, ROAS, conversions by campaign), Email (open rate, click rate, list growth), Social Media (reach, engagement, follower growth), Revenue/Leads (total conversions, conversion rate, CAC). Design philosophy: show what happened (data), WHY it happened (context), and WHAT to do next (recommendations).", tasks: ["Build a complete marketing dashboard in Looker Studio with GA4 + GSC data", "Add a 'Monthly Insights' text section for narrative context", "Create a shareable link and present it as if to a client — walk through each section"], spicy: "Build a 'Red/Amber/Green' (RAG) status indicator into your dashboard. For each KPI: Green = above target, Amber = within 20% of target, Red = below target by >20%. This gives clients an instant visual health check. Clients don't read tables of numbers — they scan for red. Give them what they need in 10 seconds of dashboard viewing.", refs: [{ title: "Looker Studio — free", type: "Tool", icon: "🔧" }, { title: "Supermetrics — multi-platform connector", type: "Tool", icon: "🔧" }, { title: "Agency Analytics (client reporting)", type: "Tool", icon: "🔧" }, { title: "Databox — marketing dashboards", type: "Tool", icon: "🔧" }] },
+            { day: 60, title: "Month 2 Capstone: Full Campaign Audit & Strategy Deck", type: "review", subtitle: "Audit ruthlessly. Strategize boldly. Present with confidence.", learn: "The campaign audit is one of the highest-value deliverables a marketer produces. It demonstrates: analytical thinking, pattern recognition, strategic vision, and communication skills. Structure: Executive Summary (key findings in 3 bullets), Current Performance (data across all channels), What's Working (with evidence), What's Not Working (with evidence), Root Cause Analysis (WHY things are underperforming), Recommendations (prioritized by impact/effort), Expected Outcomes (measurable goals with timeline).", tasks: ["Choose a real brand with public ad/social data OR use a mock dataset", "Audit: Google Ads account structure, Meta Ads creative performance, Email open rates, SEO rankings", "Identify 5 quick wins and 3 strategic long-term improvements", "Build a 10-slide strategy deck in Canva — this is your Month 2 portfolio piece", "Record a 5-minute Loom walkthrough explaining your audit findings"], spicy: "The best marketers don't just find problems — they come with SOLUTIONS and PROJECTED ROI. Instead of 'your Quality Score is low', say 'improving Quality Score from 4 to 7 across these 20 keywords would reduce CPC by ~35%, saving ₹80,000/month at current spend levels'. Numbers-first recommendations show strategic thinking and make you impossible to ignore.", refs: [{ title: "WordStream PPC Audit Template", type: "Template", icon: "📋" }, { title: "HubSpot Marketing Audit Template", type: "Template", icon: "📋" }, { title: "Loom — Free screen recording", type: "Tool", icon: "🔧" }, { title: "Canva Presentation Templates", type: "Tool", icon: "🎨" }] }
+          ]
+        }
+      ]
+    },
+    {
+      id: 3, title: "AI Tools Mastery", color: "m3", dot: "dot-m3",
+      weeks: [
+        { id: 9, title: "AI for Content Creation", days: [
+          { day: 61, title: "Advanced ChatGPT Prompting for Marketing", type: "ai", subtitle: "Prompting is the new marketing superpower. Master it and you multiply your output by 10x.", learn: "Advanced prompting goes beyond simple questions. Techniques: Role Assignment ('Act as a Chief Marketing Officer with 15 years of DTC brand experience'), Chain-of-Thought ('Think step by step before answering'), Self-Critique ('Now critique your own response and improve it'), Output Formatting ('Respond only in a table format'), Persona Creation ('You are writing for a 28-year-old female entrepreneur in the wellness space'). The best prompts are SHORT and SPECIFIC — not paragraph-long instructions.", tasks: ["Write a system prompt for a 'DTC Brand Content Creator' AI assistant", "Practice: generate a full content strategy for a brand using 5 chained prompts", "Build a prompt library of 30 marketing prompts in Notion"], spicy: "The 'Adversarial Prompt' technique: after getting any AI output, ask: 'What is wrong with this? What did you miss? What would a skeptic say?' This forces the AI to self-audit and dramatically improves quality. The best marketing decisions are made by stress-testing ideas, not accepting the first output. Use AI as your internal critic, not just your content factory.", refs: [{ title: "Anthropic Prompt Engineering Guide", type: "Docs", icon: "📄" }, { title: "Prompt Engineering Guide — DAIR.AI", type: "Free Guide", icon: "📖" }, { title: "FlowGPT — Prompt Library", type: "Resource", icon: "🗂️" }, { title: "Every.to — AI Newsletter", type: "Newsletter", icon: "📨" }] },
+          { day: 62, title: "Claude AI for Long-Form Content & Brand Voice", type: "ai", subtitle: "Claude excels at nuanced writing, strategic analysis, and maintaining tone consistency.", learn: "Claude (Anthropic) differentiates from ChatGPT in: nuanced tone following (excellent for brand voice), longer context windows (can process entire documents), more careful factual responses, and stronger reasoning for complex analysis. For marketing: use Claude for brand voice documents, long-form articles, strategic analysis, email sequences with personality, and content that requires nuanced judgment.", tasks: ["Write a system prompt that captures a brand's exact voice for Claude", "Generate a 1,200-word article in Claude — evaluate for quality and tone", "Use Claude to analyze a competitor's content strategy from their website"], spicy: "Feed Claude your EXISTING content as examples and ask it to 'write in this exact style'. Upload 3-5 of your best pieces and say: 'Analyze the tone, vocabulary choices, sentence length patterns, and structural style of these pieces, then write a new article in the same voice.' This produces output that actually sounds like you — not generic AI.", refs: [{ title: "Claude.ai — claude.ai", type: "Tool", icon: "🤖" }, { title: "Anthropic Documentation", type: "Docs", icon: "📄" }, { title: "Prompting Claude Guide — Anthropic", type: "Guide", icon: "📖" }, { title: "AI for Content Creators — Creator Booth", type: "YouTube", icon: "▶️" }] },
+          { day: 63, title: "Jasper, Copy.ai & Writesonic for Ad Copy", type: "ai", subtitle: "Specialized AI tools go deeper on specific tasks than general-purpose AI.", learn: "Marketing-specific AI tools have pre-built templates trained on high-performing marketing copy. Jasper: 50+ marketing templates (AIDA, PAS, Google ads, Facebook ads, email), Brand Voice feature trains on your content, integrates with Surfer SEO for optimized content. Copy.ai: similar features, strong for social copy and product descriptions. Writesonic: AI article writer with SEO optimization, strong for programmatic content. These tools shine when you need HIGH VOLUME — generating 50 ad variants in minutes.", tasks: ["Create a Jasper free trial — generate 10 Facebook ad variants for a product", "Use Copy.ai to write 20 Instagram captions in different tones", "Compare Jasper output vs ChatGPT output for the same ad — evaluate quality"], spicy: "Use AI tools for IDEATION and VARIATION, not final copy. Generate 20 variants, identify the 3 best hooks, then manually refine those into polished copy. This hybrid workflow is 5x faster than starting from scratch AND produces better output than AI alone. The machine handles quantity. You handle quality. Never publish raw AI copy without a human editorial pass.", refs: [{ title: "Jasper.ai — Free Trial", type: "Tool", icon: "🤖" }, { title: "Copy.ai — Free Plan", type: "Tool", icon: "🤖" }, { title: "Writesonic — Free Credits", type: "Tool", icon: "🤖" }, { title: "AI Tools Comparison — Futurepedia", type: "Resource", icon: "📊" }] },
+          { day: 64, title: "AI for Email Marketing: Sequences & Personalization", type: "ai", subtitle: "AI-personalized emails perform 6x better than generic batch emails.", learn: "AI transforms email marketing in 3 ways: Content Generation (draft sequences, subject lines, body copy), Optimization (AI-powered send-time optimization, subject line testing), and Hyper-Personalization (dynamic content based on subscriber behavior). Klaviyo AI: predicts churn risk, purchase intent, optimal sending time per subscriber. ActiveCampaign AI: predicts best time to send to each individual. The future is emails that feel like they were written personally for each subscriber.", tasks: ["Use ChatGPT to generate a 7-email welcome sequence with 5 subject line variants per email", "Set up AI send-time optimization in Mailchimp or Klaviyo", "Create a dynamic content block that shows different content based on subscriber tag"], spicy: "The 'AI Interview → Email' workflow: before writing any email, have ChatGPT interview you about the topic (you answer questions in the chat), then ask it to write the email based on YOUR answers. This produces emails with YOUR specific insights, examples, and voice — not generic AI advice. The email will be unique and authoritative because it's based on your original thinking.", refs: [{ title: "Klaviyo AI Features", type: "Docs", icon: "📄" }, { title: "ActiveCampaign Blog — AI Marketing", type: "Blog", icon: "📰" }, { title: "Instantly.ai (cold email AI)", type: "Tool", icon: "🤖" }, { title: "Beehiiv Newsletter Platform", type: "Tool", icon: "📧" }] },
+          { day: 65, title: "AI for Social Media: Captions, Hashtags & Scheduling", type: "ai", subtitle: "AI can manage the operational side of social media so you can focus on strategy.", learn: "AI social media tools: Metricool AI (caption generator + scheduling), Feedhive (AI-powered LinkedIn and Twitter scheduling with performance predictions), Ocoya (complete AI social suite), Buffer AI Assistant (built into scheduling). AI hashtag tools: RiteTag (real-time hashtag suggestions based on current reach), Flick (hashtag analytics), All-Hashtag Generator. For video: Opus.pro (auto-clips from long videos), Captions.ai (AI-powered short-form video creation).", tasks: ["Set up Feedhive and schedule 10 LinkedIn posts using AI-generated first drafts", "Use Opus.pro to repurpose a long YouTube video into 5 short clips", "Build a hashtag strategy using Flick or RiteTag for your primary platform"], spicy: "The best use of AI for social media isn't generating captions — it's generating TOPIC IDEAS and first-draft FRAMEWORKS, which you then fill with YOUR personal insights and stories. AI-generated captions that go straight to publish are detectable and generic. AI-generated frameworks that you customize are indistinguishable from original content and take 80% less time to produce.", refs: [{ title: "Feedhive.io", type: "Tool", icon: "🤖" }, { title: "Opus.pro (AI video clips)", type: "Tool", icon: "🎬" }, { title: "Metricool AI Features", type: "Tool", icon: "🔧" }, { title: "Flick Hashtag Tool", type: "Tool", icon: "🔧" }] },
+          { day: 66, title: "Content Repurposing with AI: 1 Idea → 10 Formats", type: "ai", subtitle: "Create once. Publish everywhere. AI makes this practical.", learn: "Content repurposing maximizes ROI from every idea. The Content Pyramid: Pillar (weekly long-form — blog/podcast/YouTube) → Derivative (daily social posts from pillar) → Micro (multiple formats from derivatives). AI repurposing workflow: Long blog post → AI extracts 10 key insights → each insight becomes: LinkedIn post, Twitter thread, Instagram carousel slide, email section, YouTube short script, Podcast talking point. Tools: Castmagic (podcast/video to content), Repurpose.io (automated multi-platform posting).", tasks: ["Take one blog post and repurpose it into: 5 LinkedIn post ideas, 1 email newsletter section, 3 Instagram carousel concepts, 1 YouTube short script", "Set up a Castmagic account and transcribe a podcast/YouTube video into content", "Build a repurposing SOP (Standard Operating Procedure) document"], spicy: "The most efficient content machine: record a 30-minute 'brain dump' video on ONE topic per week (unpublished), feed it to Castmagic, and get: 1 article, 20 social posts, 5 email sections, and 10 short clip scripts automatically extracted. This one weekly session fuels ALL your content channels. Gary Vaynerchuk calls this the 'Document don't create' strategy.", refs: [{ title: "Castmagic.io", type: "Tool", icon: "🤖" }, { title: "Repurpose.io", type: "Tool", icon: "🔧" }, { title: "Gary Vaynerchuk — Content Strategy", type: "YouTube", icon: "▶️" }, { title: "Creator Booth YouTube", type: "YouTube", icon: "▶️" }] },
+          { day: 67, title: "Build a Full AI Content Engine for a Brand", type: "project", subtitle: "A content engine runs on systems. Your job is to be the engineer, not the worker.", learn: "A complete AI content engine has: Input layer (topics, keywords, audience insights), Generation layer (AI tools for different formats), Refinement layer (human editing for quality and voice), Distribution layer (scheduling tools), Analytics layer (what performed → feeds back to input). This system enables one person to publish across 4+ channels daily without burning out. The key is TEMPLATING your prompts and SYSTEMATIZING your workflow.", tasks: ["Map your full content engine in a Notion flowchart", "Create AI prompt templates for each content format (blog, LinkedIn, email, Reel script)", "Build a 30-day content calendar using ONLY AI-assisted creation — time yourself", "Produce and schedule 7 days of content for 2 platforms using the AI engine"], spicy: "The content engine is only valuable if it MAINTAINS QUALITY. Build in quality gates: every AI output must pass a checklist before publishing — Does it sound like the brand? Does it provide genuine value? Does it have a specific insight? Is it free of errors? These 4 questions take 2 minutes and prevent 90% of AI content disasters.", refs: [{ title: "Notion — Content Engine Template", type: "Template", icon: "📋" }, { title: "Airtable — Content Management", type: "Tool", icon: "🔧" }, { title: "Jasper + Surfer SEO Integration", type: "Tool", icon: "🤖" }, { title: "Content at Scale — AI Writing Tool", type: "Tool", icon: "🤖" }] }
+        ]},
+        { id: 10, title: "AI for SEO", days: [
+          { day: 68, title: "AI Keyword Clustering & Topical Authority Mapping", type: "ai", subtitle: "Topical authority is the future of SEO. AI makes building it scalable.", learn: "Topical authority means being the most comprehensive, authoritative resource on a specific topic — Google rewards sites that cover a topic DEEPLY and BROADLY. Keyword clustering groups related keywords into topic clusters. Hub-and-spoke model: one 'hub' page (ultimate guide) surrounded by multiple 'spoke' pages (subtopics). AI makes clustering effortless: paste 100 keywords into ChatGPT and ask it to cluster by topic and intent — getting what used to take days into minutes.", tasks: ["Export 100 keywords from Google Keyword Planner or Ahrefs for your niche", "Use ChatGPT to cluster them by topic and sub-topic", "Map the hub-and-spoke content structure based on clusters", "Identify the 3 highest-priority cluster hubs to build first"], spicy: "The fastest topical authority play: find a topic where the top-ranking site has a hub page but NO spoke pages (no internal links to deeper content). Your competitor's lack of depth is your opportunity. Build a more comprehensive hub PLUS 10 spoke pages. In 90-120 days, your interconnected content will outrank their isolated hub page.", refs: [{ title: "Keyword Insights — AI Clustering", type: "Tool", icon: "🤖" }, { title: "Ahrefs Content Gap Tool", type: "Tool", icon: "🔧" }, { title: "Koray Tuğberk GÜBÜR — Topical Authority", type: "YouTube", icon: "▶️" }, { title: "SEMrush Keyword Manager", type: "Tool", icon: "🔧" }] },
+          { day: 69, title: "Surfer SEO + AI Content Optimization", type: "ai", subtitle: "Surfer SEO turns SEO guesswork into a science.", learn: "Surfer SEO analyzes the top 10-20 ranking pages for your target keyword and extracts: word count range, number of headings, keyword frequency, entity usage (NLP analysis), images, links. The Content Editor gives you a real-time score as you write. Surfer + ChatGPT/Jasper integration: generate AI drafts directly inside Surfer's editor optimized for your target keyword. Content Score above 70 typically correlates with top-10 rankings.", tasks: ["Run a Content Editor analysis for 3 keywords in your niche", "Improve an existing blog post using Surfer's NLP suggestions — track Content Score before/after", "Generate a Surfer-optimized AI article draft and manually improve it to score 80+"], spicy: "Don't aim for a perfect Surfer score of 100 — Google penalizes keyword stuffing and the difference between 75 and 100 is usually over-optimization. Target a score of 70-85, then focus on making the article GENUINELY the most useful resource on that topic. A score of 85 with exceptional UX, original insights, and schema markup beats a score of 100 with no personality.", refs: [{ title: "Surfer SEO — surferseo.com", type: "Tool", icon: "🔧" }, { title: "Frase.io — AI SEO Content Tool", type: "Tool", icon: "🤖" }, { title: "Clearscope.io — Content Optimization", type: "Tool", icon: "🔧" }, { title: "SEO Content Optimization Guide — Moz", type: "Guide", icon: "📖" }] },
+          { day: 70, title: "AI-Powered Competitor Gap Analysis", type: "ai", subtitle: "Your competitor's content gaps are your traffic opportunities.", learn: "Competitor gap analysis identifies keywords and topics where competitors rank but you don't. Modern workflow: Export competitor keyword data from Ahrefs/SEMrush → import into ChatGPT → ask AI to identify patterns, quick wins, and untapped opportunities → build a prioritized content roadmap. AI can also analyze competitor content quality, identify their content structure patterns, and suggest differentiation angles.", tasks: ["Run Ahrefs/SEMrush Content Gap report against top 3 competitors", "Feed gap keywords into ChatGPT and ask for a prioritized content roadmap", "Identify 10 'easy win' keywords: competitor-ranking, high volume, low difficulty", "Write a content brief for the top opportunity"], spicy: "Use the AI-powered 'Content Angle' strategy: even if a competitor ranks for a keyword, you can outrank them by finding a unique ANGLE they missed. Feed the #1 ranking article to Claude and ask: 'What important perspective, data, or audience segment does this article completely ignore?' That gap is your article's unique value. Original angles on crowded topics often outrank first-movers.", refs: [{ title: "Ahrefs Content Gap Tool", type: "Tool", icon: "🔧" }, { title: "SEMrush Topic Research", type: "Tool", icon: "🔧" }, { title: "Perplexity Pro — AI Research", type: "Tool", icon: "🤖" }, { title: "Also Asked — PAA Research Tool", type: "Free Tool", icon: "🔧" }] },
+          { day: 71, title: "Programmatic SEO: Scale Content with AI Templates", type: "ai", subtitle: "Programmatic SEO is how you rank for 10,000 keywords instead of 100.", learn: "Programmatic SEO = creating large numbers of pages using templates + data at scale. Classic examples: Airbnb ('apartments in [city]'), Tripadvisor ('best restaurants in [location]'), Zapier ('connect [app] with [app]'). How it works: identify a pattern in search queries, create a page template, fill it with unique data, generate 100s-1000s of pages automatically. AI makes the content unique and high-quality at scale.", tasks: ["Identify a programmatic SEO opportunity in your niche: '[service] in [city]', 'best [tool] for [use case]'", "Create a content template with AI-fillable variables", "Generate 5 sample pages using the template to validate quality", "Build a 50-page programmatic SEO campaign in a CMS"], spicy: "Programmatic SEO has ONE killer: thin content. Google's Helpful Content Update specifically targets pages with no genuine value. Each programmatic page MUST have unique, useful data — not just template text with a keyword swapped. The fix: add real data (user reviews, local stats, expert quotes, unique structured data) to each page. Differentiated data = page survival.", refs: [{ title: "Ahrefs Programmatic SEO Guide", type: "Guide", icon: "📖" }, { title: "Webflow CMS for Programmatic SEO", type: "Tool", icon: "🔧" }, { title: "Patrick Stox — Programmatic SEO", type: "Resource", icon: "📰" }, { title: "Sea of Opportunities Programmatic SEO", type: "YouTube", icon: "▶️" }] },
+          { day: 72, title: "AI for Schema Markup, FAQs & Featured Snippets", type: "ai", subtitle: "Structured data is how you speak Google's language directly.", learn: "Schema markup is code that tells Google what your content IS, not just what it says. Types: Organization, LocalBusiness, Product, Review, FAQ, HowTo, Article, Course, Event. FAQ Schema: shows your Q&A directly in SERP — massive CTR boost. HowTo Schema: shows numbered steps in search results. Featured Snippets: the box at position 0 — won by having the clearest, most direct answer to a query in the right format.", tasks: ["Generate FAQ schema for a blog post using ChatGPT — paste into page header", "Use Google's Rich Results Test to validate schema markup", "Identify 5 featured snippet opportunities using AlsoAsked.com and optimize existing content", "Add FAQ schema to your top 10 pages and measure impression changes in GSC"], spicy: "Ask ChatGPT to generate schema markup in JSON-LD format — it's excellent at this. Give it your business details and it produces copy-paste ready code in 30 seconds. Paste it into the <head> section of your page. What used to require a developer now takes 2 minutes. Companies pay ₹5,000-10,000 per page for this work. Do it yourself in minutes.", refs: [{ title: "Google Structured Data Markup Helper", type: "Free Tool", icon: "🔧" }, { title: "Schema.org Documentation", type: "Docs", icon: "📄" }, { title: "Rich Results Test — Google", type: "Free Tool", icon: "🔧" }, { title: "Merkle Schema Generator", type: "Free Tool", icon: "🔧" }] },
+          { day: 73, title: "Automated SEO Reporting with AI Summaries", type: "ai", subtitle: "Automate the grunt work. Use your brain for strategy.", learn: "Automated SEO reporting workflow: GA4 data → Looker Studio → Sheets export → ChatGPT/Claude API → AI-generated insights → formatted report. Tools like SEOmonitor and Authority Labs track keyword rankings and send weekly reports. More advanced: use the Google Analytics API + GPT-4 API to build a script that automatically generates a 500-word insights summary every Monday morning.", tasks: ["Set up automated weekly email reports from GA4 and GSC", "Export monthly data to Google Sheets and use ChatGPT to write a narrative summary", "Build a Looker Studio report with a 'Key Insights' text box for manual narrative"], spicy: "The most valuable insight in any SEO report isn't the data — it's the CAUSE and RECOMMENDATION. Train your AI summary prompts to always answer: 'What drove this change? What should we do next?' Clients who understand WHY results happened trust you more. Clients who receive data dumps without context churn more. Context is the product.", refs: [{ title: "Google Analytics Reporting API", type: "Docs", icon: "📄" }, { title: "SEOmonitor — Rank Tracking", type: "Tool", icon: "🔧" }, { title: "DataForSEO API", type: "Tool", icon: "🔧" }, { title: "Zapier — SEO Automation", type: "Tool", icon: "🔧" }] },
+          { day: 74, title: "Build AI-Assisted Content Briefs at Scale", type: "project", subtitle: "A great content brief is worth more than great writing ability.", learn: "Content briefs are instruction documents given to writers (human or AI) to guide article creation. A comprehensive brief includes: Target keyword and intent, SERP analysis (who currently ranks and why), Recommended structure (headings), Keywords to include (primary, secondary, LSI), Word count range, Target audience, Tone of voice, Unique angle/differentiator, CTA to include, Internal/external links to include. AI can generate comprehensive briefs in 5 minutes that would take an SEO 2 hours to write.", tasks: ["Create a content brief template using ChatGPT — test on 3 different keywords", "Compare brief quality vs manually created brief for same keyword", "Build a workflow: keyword research → AI brief generation → writer handoff", "Produce 5 content briefs for your niche content calendar"], spicy: "Include 'content differentiation instructions' in every brief: tell the writer exactly what the top-ranking articles are MISSING and how your piece should be different. This single addition is what separates agencies that produce cookie-cutter content from agencies that consistently outrank competitors. Differentiation is a strategy, not an accident.", refs: [{ title: "Frase.io — AI Content Brief Generator", type: "Tool", icon: "🤖" }, { title: "MarketMuse — Content Planning", type: "Tool", icon: "🔧" }, { title: "Content Brief Template — Detailed (free)", type: "Template", icon: "📋" }, { title: "Ahrefs Content Strategy Guide", type: "Guide", icon: "📖" }] }
+        ]},
+        { id: 11, title: "AI for Paid Advertising", days: [
+          { day: 75, title: "AI-Powered Audience Research for Paid Ads", type: "ai", subtitle: "Know your audience better than they know themselves.", learn: "AI has transformed audience research. Tools: SparkToro (finds where your audience spends time online — which websites, podcasts, YouTube channels, social accounts they follow), Audiense (deep audience intelligence, psychographic analysis), Brandwatch (social listening for brand mentions and sentiment), Crystal Knows (LinkedIn personality intelligence for sales/targeting). Use these to build hyper-specific audience profiles that go beyond basic demographics.", tasks: ["Run SparkToro analysis for your target audience keywords", "Build a psychographic audience profile: what podcasts do they listen to? What influencers do they follow? What books do they read?", "Translate psychographic profile into Meta Ads audience targeting"], spicy: "Use SparkToro to find the top publications your audience reads, then run retargeting ads on those publications via Google Display Network. This is brand safety + high-intent targeting — you know your audience reads these sites, so your display ads reach EXACTLY the right people for a fraction of the cost of direct Meta targeting.", refs: [{ title: "SparkToro — sparktoro.com", type: "Tool", icon: "🔧" }, { title: "Crystal Knows — crystalknows.com", type: "Tool", icon: "🔧" }, { title: "Audiense.com", type: "Tool", icon: "🔧" }, { title: "Brandwatch Consumer Research", type: "Tool", icon: "🔧" }] },
+          { day: 76, title: "Google Performance Max Campaigns", type: "ai", subtitle: "PMax is Google's most powerful campaign type — and most misunderstood.", learn: "Performance Max (PMax) is a goal-based campaign that uses Google's AI to serve ads across all Google channels (Search, Display, YouTube, Discover, Gmail, Maps) from one campaign. You provide: asset groups (headlines, descriptions, images, videos), audience signals (who to target), and a conversion goal. Google's AI does the rest. PMax works BEST with: conversion history (50+ conversions/month), good creative assets, strong audience signals.", tasks: ["Set up a PMax campaign with complete asset groups for a product/service", "Build 5 audience signals: customer lists, website visitors, custom intent audiences", "Monitor search term insights in PMax (limited but available) after 2 weeks"], spicy: "PMax has a dirty secret: it steals traffic from your existing Search campaigns. Brand searches, competitor searches, and profitable long-tail searches you were winning cheaply in Search often get absorbed into PMax. Fix: add your brand name and key competitors as negative keywords at the account level before PMax launches. This forces PMax to expand your reach rather than compete with your own campaigns.", refs: [{ title: "Google PMax Setup Guide", type: "Docs", icon: "📄" }, { title: "Optmyzr PMax Optimization Guide", type: "Guide", icon: "📖" }, { title: "PPC Hero Performance Max Guide", type: "Blog", icon: "📰" }, { title: "SearchLab Digital YouTube", type: "YouTube", icon: "▶️" }] },
+          { day: 77, title: "Meta Advantage+ & AI-Driven Campaigns", type: "ai", subtitle: "Meta's AI is taking over campaign management. Work with it, not against it.", learn: "Meta Advantage+ Shopping Campaigns (ASC+) automate audience targeting, placement, budget allocation, and creative optimization using Meta's AI. Meta Advantage+ Audience: lets Meta's AI expand beyond your defined audience to find the best converters. Advantage+ Creative: Meta automatically tests and adapts creative elements. The shift: move from manual control to machine learning management, focusing human effort on creative strategy and data quality rather than manual bidding and audience selection.", tasks: ["Launch an ASC+ campaign alongside existing manual campaigns — compare ROAS over 2 weeks", "Enable Advantage+ Creative on your best-performing ad set", "Analyze the 'Audience Segment' breakdown in ASC+ to see who Meta finds"], spicy: "Give Meta's AI as much DATA as possible — install Conversions API, upload customer lists, maximize your pixel coverage. Meta's AI is only as good as the signal quality it receives. Poor data = poor AI decisions. Many advertisers blame Meta's algorithm when the real problem is their tracking is broken. Fix tracking first, let AI do its job second.", refs: [{ title: "Meta ASC+ Campaign Guide", type: "Docs", icon: "📄" }, { title: "Foxwell Digital — ASC+ Guide", type: "Blog", icon: "📰" }, { title: "Cody Plofker — Advantage+ YouTube", type: "YouTube", icon: "▶️" }, { title: "Meta Blueprint — AI Features", type: "Free Course", icon: "🎓" }] },
+          { day: 78, title: "AI Ad Creative Generation at Scale", type: "ai", subtitle: "Creative testing velocity is the new competitive moat in performance marketing.", learn: "AI creative generation tools: AdCreative.ai (generates ad images + copy for multiple platforms), Pencil (AI ad video creation, predicts performance before launch), Smartly.io (creative automation for enterprise), Marpipe (creative testing at scale), Predis.ai (social media ads with AI visuals + copy). The new paradigm: instead of A/B testing 2 creatives, test 20. The brands winning with paid social test the most creatives the fastest.", tasks: ["Generate 10 ad creative variants using AdCreative.ai or Predis.ai", "Build a creative testing spreadsheet: track creative, audience, result, winner", "Watch Pencil's performance prediction on 5 different creative concepts"], spicy: "The winning formula for ad creative velocity: UGC-STYLE + SIMPLE MESSAGE + STRONG HOOK. Record 5 phone videos (yourself or a team member) from different angles with different hooks. These cost ₹0 to produce and consistently outperform ₹50,000 agency-produced videos. In 2025, authenticity > production value. Generate AI creative for static images; use authentic video for video ads.", refs: [{ title: "AdCreative.ai", type: "Tool", icon: "🤖" }, { title: "Predis.ai", type: "Tool", icon: "🤖" }, { title: "Foreplay.co (ad swipe + creative research)", type: "Tool", icon: "🗂️" }, { title: "Motion.app (creative analytics)", type: "Tool", icon: "🔧" }] },
+          { day: 79, title: "Automated Bidding, Budget Allocation & Rules", type: "ai", subtitle: "Bidding automation handles millisecond decisions at a scale humans physically cannot.", learn: "Automated bidding in 2025: Smart Bidding (Google) and Automated Rules are standard practice. Google Ads Scripts: JavaScript snippets that automate common tasks — pause ads with low QS, increase bids during business hours, send email alerts when budget is nearly spent. Meta Automated Rules: set conditions (CPA > ₹500 → pause ad set; ROAS > 5 → increase budget 20%). Budget allocation tools: Optmyzr, Adalysis — automatically reallocate budget to top-performing campaigns.", tasks: ["Set up 5 automated rules in Google Ads: budget alert, CPA threshold, low QS pause", "Create Meta automated rules: scale winners, pause losers", "Install a Google Ads script from the free library (optmyzr.com/scripts)"], spicy: "Combine automated rules with dayparting data for a powerful bidding strategy. Pull your Google Ads conversion time-of-day data (last 90 days). If 70% of conversions happen between 9am-1pm and 7pm-10pm, create bid adjustments that increase bids by 30% during those windows and decrease by 20% during low-conversion hours. This alone can improve ROAS by 15-25%.", refs: [{ title: "Google Ads Scripts Library — optmyzr.com", type: "Free Resource", icon: "🔧" }, { title: "Optmyzr — PPC Automation", type: "Tool", icon: "🔧" }, { title: "Meta Automated Rules Guide", type: "Docs", icon: "📄" }, { title: "Adalysis — Google Ads Automation", type: "Tool", icon: "🔧" }] },
+          { day: 80, title: "AI for Landing Page Optimization", type: "ai", subtitle: "Traffic is expensive. Wasting it on a bad landing page is the biggest mistake in advertising.", learn: "AI-powered landing page tools: Unbounce Smart Traffic (automatically routes visitors to the variant they're most likely to convert on using AI), Instapage Personalization (dynamically changes landing page content based on traffic source, keyword, or visitor segment), Optimizely (enterprise personalization), VWO (personalization + A/B testing). Dynamic Keyword Insertion on landing pages: automatically shows the visitor's exact search query on the page — dramatically improves relevance and conversion rates.", tasks: ["Build a landing page in Unbounce with Smart Traffic enabled", "Create 3 variants with different headlines for the same ad campaign", "Set up dynamic text replacement to match Google Ads keywords on the landing page"], spicy: "Message Match is the #1 landing page conversion principle that most advertisers ignore. The headline on your landing page should MIRROR the headline in your ad. If your ad says 'Grow Instagram to 10k in 30 days', your landing page should open with 'Grow Your Instagram to 10,000 Followers in 30 Days'. Identical message = zero cognitive dissonance = higher conversion.", refs: [{ title: "Unbounce.com — Landing Page Builder", type: "Tool", icon: "🔧" }, { title: "Instapage — Personalization", type: "Tool", icon: "🔧" }, { title: "ConversionXL / CXL Blog", type: "Blog", icon: "📰" }, { title: "'Landing Page Optimization' — Tim Ash", type: "Book", icon: "📚" }] },
+          { day: 81, title: "Predictive Analytics for Ad Budget Forecasting", type: "ai", subtitle: "The best media buyers don't react to data — they predict it.", learn: "Predictive analytics uses historical data to forecast future performance. For paid ads: forecasting expected CPC/CPM seasonality, predicting conversion rate by time of year, forecasting budget requirements to hit revenue targets, modeling impact of budget changes on ROAS. Tools: Google Ads Forecasting Tool (built-in), Triple Whale (DTC predictive analytics), Northbeam (multi-touch attribution with forecasting), Prophet by Meta (open-source time series forecasting).", tasks: ["Use Google Ads Keyword Planner's Forecast feature for 10 keywords", "Build a simple budget forecasting model in Google Sheets: input spend → model ROAS/conversions based on historical data", "Create a 'scenario model': what happens to revenue if we increase budget by 50%?"], spicy: "Build a '90-day rolling average' for your KPIs. Plot: CPA last 90 days daily, ROAS last 90 days daily, CPM by week. This shows trends invisible in monthly snapshots. A gradually rising CPA over 3 months is a warning sign months before it becomes a crisis. Early detection = early optimization = saved budget.", refs: [{ title: "Triple Whale Analytics", type: "Tool", icon: "🔧" }, { title: "Northbeam Attribution", type: "Tool", icon: "🔧" }, { title: "Google Ads Forecast Tool", type: "Free Tool", icon: "🔧" }, { title: "'Predictive Analytics' — Eric Siegel", type: "Book", icon: "📚" }] }
+        ]},
+        { id: 12, title: "AI Automation & Marketing Workflows", days: [
+          { day: 82, title: "Zapier for Marketing Automation", type: "ai", subtitle: "If you do a task more than twice, automate it. Zapier is your automation engine.", learn: "Zapier connects 5,000+ apps without code. Marketing automations: Lead from Facebook Ad → add to CRM + send welcome email + notify sales team via Slack. New blog post published → share to all social media + send to email list. Form submission → add to Mailchimp list + send confirmation email + create task in Asana. The multi-step Zap is where magic happens: one trigger → multiple actions across multiple tools.", tasks: ["Create a Zap: Google Form submission → Mailchimp list add + Google Sheet logging", "Build a Zap: New Meta Lead → Slack notification + email notification", "Create a content distribution Zap: RSS feed new post → Twitter + LinkedIn share"], spicy: "The 'Lead Enrichment' Zap is one of the highest ROI automations: New lead comes in → Zapier sends email to Clearbit/Hunter.io to enrich with company size, LinkedIn URL, industry → automatically segments into correct CRM pipeline. Sales teams close enriched leads 40% faster because they already know who they're calling. This automation pays for itself on the first closed deal.", refs: [{ title: "Zapier.com — Free Plan (100 tasks/month)", type: "Tool", icon: "🔧" }, { title: "Zapier Blog — Marketing Automation", type: "Blog", icon: "📰" }, { title: "Automate All the Things YouTube", type: "YouTube", icon: "▶️" }, { title: "Zapier University — Free Courses", type: "Free Course", icon: "🎓" }] },
+          { day: 83, title: "Make.com for Advanced Workflows", type: "ai", subtitle: "Make.com is Zapier's more powerful, visual brother. Build complex multi-branch automations.", learn: "Make.com (formerly Integromat) is a visual automation builder with more power than Zapier for complex workflows. Unique features: Routers (send data down different paths based on conditions), Iterators (process items in an array one by one), Aggregators (combine multiple items), HTTP module (call any API), Data Store (simple database), built-in AI tools (Claude, ChatGPT, Midjourney integrations). Ideal for: complex conditional workflows, high-volume processing, custom API integrations.", tasks: ["Build a Make scenario: New blog post published → fetch article text → summarize with ChatGPT → post LinkedIn summary → post Twitter thread", "Create a lead routing scenario: if lead is B2B → assign to sales; if B2C → add to email sequence", "Connect a webhook to receive data from any external source"], spicy: "Make.com's 'HTTP Module' is the most powerful feature that 90% of users never touch. It lets you call ANY API — no native integration needed. This means you can connect literally any software in the world to any other software, with AI processing in between. One well-designed Make scenario can replace ₹2,00,000/year worth of manual VA work.", refs: [{ title: "Make.com — Free Plan", type: "Tool", icon: "🔧" }, { title: "Make Academy — Free Courses", type: "Free Course", icon: "🎓" }, { title: "Learnautomations.com", type: "Resource", icon: "📖" }, { title: "Matt Schlicht — Automation YouTube", type: "YouTube", icon: "▶️" }] },
+          { day: 84, title: "AI Chatbots for Lead Generation: ManyChat", type: "ai", subtitle: "Conversational marketing converts 3-5x better than static landing pages.", learn: "ManyChat is the leading chat marketing platform for Instagram, Facebook Messenger, WhatsApp, and SMS. Most powerful use case: 'Comment to DM' automation — someone comments a keyword on your Instagram post → ManyChat automatically sends them a DM with the resource. This triggers massive organic reach (comments = algorithm boost) while capturing leads automatically. ManyChat can qualify leads, segment by responses, and add to email lists automatically.", tasks: ["Set up a ManyChat account — connect Instagram", "Build a comment-to-DM flow: comment 'GUIDE' → receive free guide PDF link via DM", "Create a lead qualification chatbot: 3 questions → segment into buyer tiers", "Set up a 3-message follow-up sequence after initial DM"], spicy: "Use ManyChat for Instagram Reel comment automation: post a Reel, tell people 'comment RESOURCE to get my free [lead magnet]'. When a Reel goes viral, you can collect 500-2,000 DMs in 24 hours with zero manual work. Each DM is a warm lead. This single strategy has generated millions of subscribers for creators and brands. It's the most powerful lead gen tool on Instagram right now.", refs: [{ title: "ManyChat.com — Free Plan", type: "Tool", icon: "🔧" }, { title: "ManyChat Blog — Instagram Strategies", type: "Blog", icon: "📰" }, { title: "Molly Mahoney — ManyChat YouTube", type: "YouTube", icon: "▶️" }, { title: "Natasha Willis — ManyChat Tutorials", type: "YouTube", icon: "▶️" }] },
+          { day: 85, title: "WhatsApp Marketing Automation & Broadcasts", type: "ai", subtitle: "WhatsApp has 98% open rates. Nothing comes close.", learn: "WhatsApp Business API enables: Broadcast messages to opt-in lists (98% open rate vs 20% email), Automated welcome messages, Chatbot flows for lead qualification, Transactional notifications (order updates, appointment reminders), Re-engagement campaigns. Platforms: Interakt (India-focused), AiSensy (Indian WhatsApp API provider), Wati.io, Zoko. WhatsApp marketing is PERMISSION-based — all contacts must have opted in to receive messages.", tasks: ["Create a WhatsApp Business account and complete business verification", "Set up an automated welcome message sequence in Interakt or AiSensy", "Build a lead nurture flow: opt-in → welcome → value message → offer → follow-up", "Create a broadcast message template (must be pre-approved by Meta)"], spicy: "WhatsApp broadcast + personalized first name + specific reference to where they opted in = the highest open + reply rate combination in digital marketing. 'Hi [Name], thanks for downloading our SEO guide from Instagram. Here's the bonus checklist I mentioned...' This specific, personalized opener converts at 30-50% reply rate. WhatsApp is India's most powerful marketing channel — most marketers underuse it.", refs: [{ title: "Interakt.shop (India)", type: "Tool", icon: "🔧" }, { title: "AiSensy.com", type: "Tool", icon: "🔧" }, { title: "Wati.io", type: "Tool", icon: "🔧" }, { title: "Meta WhatsApp Business Platform", type: "Docs", icon: "📄" }] },
+          { day: 86, title: "CRM Integration & HubSpot Marketing Automation", type: "tool", subtitle: "A CRM is the brain of your marketing operation. Without it, data dies in silos.", learn: "HubSpot free CRM is the most powerful free CRM available. Marketing Hub: email marketing, forms, landing pages, social media publishing, analytics. Sales Hub: deal pipeline, email sequences, meeting booking. Workflows are HubSpot's automation engine — trigger automated actions (emails, tasks, notifications, property updates) based on contact behavior. Lead Scoring: automatically score contacts based on actions taken → route high-score leads to sales.", tasks: ["Set up HubSpot CRM free account — import existing contacts", "Build a simple workflow: contact fills form → enroll in email sequence → assign owner", "Set up a basic lead scoring model: website page views, email clicks, form fills", "Connect HubSpot with your website via forms and tracking code"], spicy: "HubSpot's 'Contact Activity Timeline' is its most underrated feature. Every email open, website page visit, document view, and form submission is logged chronologically for every contact. Before any sales call, review this timeline. It tells you exactly what the prospect is interested in, what they've already seen, and where they are in the decision process. Use this intelligence for perfectly timed, perfectly relevant outreach.", refs: [{ title: "HubSpot CRM — Free", type: "Tool", icon: "🔧" }, { title: "HubSpot Academy — Free Certifications", type: "Free Course", icon: "🎓" }, { title: "Pipedrive CRM (alternative)", type: "Tool", icon: "🔧" }, { title: "CRM Buyer's Guide — G2", type: "Resource", icon: "📊" }] },
+          { day: 87, title: "Automated Reporting: AI-Generated Insights from Data", type: "ai", subtitle: "Stop spending 4 hours building reports. Automate insights delivery.", learn: "Automated insight generation workflow: Pull data from GA4/Ads/Email → process in Google Sheets or Airtable → send to GPT-4 API with analytical prompt → receive narrative insights → auto-format into report → email to client/team. Advanced: build a ChatGPT-powered Slack bot that answers marketing questions: 'Hey Slackbot, what was our ROAS last week?' → queries data → returns answer in under 30 seconds.", tasks: ["Build a Google Sheets + Apps Script + ChatGPT API automated insights generator", "Create an automated weekly email that summarizes top 5 performance insights", "Set up Zapier to send weekly GA4 report data to Claude API → format insights → email summary"], spicy: "Frame AI-generated insights as 'hypotheses to test', not 'conclusions'. AI can identify patterns in data but it doesn't know your business context. 'Organic traffic dropped 20% — possible causes: algorithm update, technical issue, or seasonal pattern' is a good AI insight. 'Organic traffic dropped because of X' is overconfident. Train your AI prompts to generate hypotheses, not conclusions — it produces more accurate and actionable outputs.", refs: [{ title: "OpenAI API Documentation", type: "Docs", icon: "📄" }, { title: "Apps Script (Google Sheets automation)", type: "Docs", icon: "📄" }, { title: "Zapier + ChatGPT Integration", type: "Guide", icon: "📖" }, { title: "Parabola.io (data workflow automation)", type: "Tool", icon: "🔧" }] },
+          { day: 88, title: "Building a Complete AI Marketing Tech Stack", type: "project", subtitle: "A well-designed tech stack is your competitive infrastructure.", learn: "Mapping your AI marketing tech stack across 8 layers: Research (SparkToro, Perplexity), Content (ChatGPT/Claude, Jasper, Canva AI), SEO (Surfer, Ahrefs), Paid Ads (AdCreative.ai, Google PMax, Meta A+), Email (Klaviyo, AI send-time optimization), Social (Feedhive, ManyChat), CRM/Automation (HubSpot, Zapier, Make), Analytics (GA4, Looker Studio, Triple Whale). Each tool should serve a purpose and connect to others.", tasks: ["Draw your ideal AI marketing tech stack (current tools vs aspirational tools)", "Identify where your current stack has gaps", "Calculate monthly tool costs vs time saved vs revenue impact", "Build a tech stack comparison document: current vs competitor agencies"], spicy: "The best tech stack isn't the one with the most tools — it's the one with the fewest tools needed to get the job done well. Tool overload creates context switching, subscription fatigue, and integration complexity. Audit your tools quarterly: is each tool earning its cost? If a tool doesn't save time or improve results, cut it. Simplicity of stack = clarity of execution.", refs: [{ title: "G2.com — Software Reviews", type: "Resource", icon: "📊" }, { title: "Stackshare.io — Tech Stack Database", type: "Resource", icon: "📊" }, { title: "Product Hunt — New AI Tools", type: "Resource", icon: "🔧" }, { title: "Futurepedia.io — AI Tools Directory", type: "Resource", icon: "📊" }] },
+          { day: 89, title: "Prompt Engineering Mastery for Marketing Professionals", type: "ai", subtitle: "Prompting is to AI what code is to software. Master it and build anything.", learn: "Advanced prompt engineering techniques: Meta-prompting (using AI to improve your prompts), Constitutional prompting (telling AI what values/constraints to follow), Retrieval Augmented Generation (RAG) — giving AI specific documents to answer from, Tree of Thought (asking AI to explore multiple reasoning paths), ReAct (Reasoning + Acting — AI reasons then takes action). For marketing: build prompt chains where each output feeds the next step.", tasks: ["Build a 5-step prompt chain: audience research → positioning → content strategy → copy → distribution plan", "Create a 'Prompt Improvement' system: write prompt → ask AI to improve it → iterate 3 times", "Build a prompt library in Notion organized by: content, ads, SEO, strategy, research"], spicy: "The 'Mega Prompt' strategy: invest 2 hours building ONE comprehensive system prompt for your specific use case. Include: brand context, target audience, tone guidelines, what to always include, what to never say, output format requirements, examples of good outputs. This mega prompt produces professional-grade outputs from simple inputs. Share it with your team — suddenly everyone produces on-brand content.", refs: [{ title: "Prompting Guide — DAIR.AI (free)", type: "Free Guide", icon: "📖" }, { title: "Anthropic Prompt Engineering", type: "Docs", icon: "📄" }, { title: "Dave Shapiro — Prompt Engineering YouTube", type: "YouTube", icon: "▶️" }, { title: "Prompt Base — Prompt Marketplace", type: "Resource", icon: "🗂️" }] },
+          { day: 90, title: "Month 3 Capstone: Build a Full AI Marketing Pipeline", type: "review", subtitle: "Your pipeline should run without you touching it. That's the goal.", learn: "The AI marketing pipeline: ATTRACT (AI-powered SEO content + social media automation) → CAPTURE (ManyChat chatbot + landing page + email opt-in) → NURTURE (AI-personalized email sequence + WhatsApp follow-up) → CONVERT (AI ad retargeting + sales call booking automation) → REPORT (automated Looker Studio dashboard + AI-generated weekly insights). This entire system can be operational for under ₹5,000/month.", tasks: ["Map the complete pipeline: triggers, AI tools, data flows, human touchpoints", "Build at least 3 automation steps using Zapier or Make connecting 3+ tools", "Create the lead magnet, opt-in page, and 3-email welcome sequence", "Set up the reporting dashboard with automated data pulls", "Document the entire system in a SOP (Standard Operating Procedure) document"], spicy: "The most valuable thing about your AI pipeline isn't the automation — it's the DOCUMENTATION. A well-documented system can be handed to a freelancer, a client, or a team member and replicated. Systems that live only in your head die when you're unavailable. Document every step, every tool, every trigger. Your documentation IS your product.", refs: [{ title: "Notion — SOP Template", type: "Template", icon: "📋" }, { title: "Loom — Document with Video", type: "Tool", icon: "🔧" }, { title: "Make Academy", type: "Free Course", icon: "🎓" }, { title: "Zapier Automation Templates", type: "Templates", icon: "📋" }] }
+        ]}
+      ]
+    }
+  ]
+};
+
+// Build sidebar
+function buildSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  CURRICULUM.months.forEach(month => {
+    const mg = document.createElement('div');
+    mg.className = 'month-group';
+    mg.innerHTML = `<button class="month-toggle" id="mt-${month.id}" onclick="toggleMonth(${month.id})">
+      <span class="month-dot ${month.dot}"></span>
+      M${month.id}: ${month.title.split(' ').slice(0,3).join(' ')}
+    </button>
+    <div class="month-weeks" id="mw-${month.id}">
+      ${month.weeks.map(week => `
+        <div class="week-group">
+          <button class="week-toggle" id="wt-${week.id}" onclick="toggleWeek(${week.id},${month.id})">
+            <span>W${week.id}: ${week.title.split(' ').slice(0,4).join(' ')}</span>
+            <span style="font-size:10px;color:var(--text3)">▶</span>
+          </button>
+          <div class="week-days" id="wd-${week.id}">
+            ${week.days.map(day => `
+              <button class="day-btn" id="db-${day.day}" onclick="showDay(${day.day})">
+                <span class="day-dot" style="background:${dayTypeColor(day.type)}"></span>
+                <span>D${day.day}: ${day.title.split(':')[0].substring(0,28)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+    nav.appendChild(mg);
+  });
+}
+
+function dayTypeColor(type) {
+  const map = { tool: '#5b9cf6', project: '#f5c842', ai: '#b57cf6', review: '#f87171' };
+  return map[type] || '#888';
+}
+
+function toggleMonth(id) {
+  const mw = document.getElementById(`mw-${id}`);
+  const mt = document.getElementById(`mt-${id}`);
+  const isOpen = mw.classList.toggle('open');
+  mt.classList.toggle('active-month', isOpen);
+}
+function toggleWeek(id, monthId) {
+  const wd = document.getElementById(`wd-${id}`);
+  const wt = document.getElementById(`wt-${id}`);
+  wd.classList.toggle('open');
+  wt.classList.toggle('active-week');
+}
+
+// Find day data
+function findDay(dayNum) {
+  for (const month of CURRICULUM.months) {
+    for (const week of month.weeks) {
+      const day = week.days.find(d => d.day === dayNum);
+      if (day) return { day, week, month };
+    }
+  }
+  return null;
+}
+function findAllDays() {
+  const all = [];
+  for (const month of CURRICULUM.months) {
+    for (const week of month.weeks) {
+      for (const day of week.days) {
+        all.push({ day, week, month });
+      }
+    }
+  }
+  return all;
+}
+
+function showDay(dayNum) {
+  // update active button
+  document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById(`db-${dayNum}`);
+  if (btn) btn.classList.add('active');
+
+  const found = findDay(dayNum);
+  if (!found) return;
+  const { day, week, month } = found;
+
+  document.getElementById('welcomeScreen').style.display = 'none';
+  const container = document.getElementById('dayViewContainer');
+
+  const typeLabel = { tool: 'Tool Practice', project: 'Portfolio Project', ai: 'AI Session', review: 'Assessment' };
+  const typeClass = { tool: 'tag-tool', project: 'tag-project', ai: 'tag-ai', review: 'tag-review' };
+  const typeIcon = { tool: '🔧', project: '🛠️', ai: '🤖', review: '📋' };
+
+  const allDays = findAllDays();
+  const idx = allDays.findIndex(d => d.day.day === dayNum);
+  const prev = idx > 0 ? allDays[idx-1].day.day : null;
+  const next = idx < allDays.length-1 ? allDays[idx+1].day.day : null;
+  const progress = Math.round(((dayNum) / 90) * 100);
+
+  const conceptsHTML = (day.concepts || []).map(c => {
+    const parts = c.split(':');
+    if (parts.length > 1) return `<div class="concept-block"><strong>${parts[0]}:</strong>${parts.slice(1).join(':')}</div>`;
+    return `<div class="concept-block">${c}</div>`;
+  }).join('');
+
+  const tasksHTML = (day.tasks || []).map(t => `<li>${t}</li>`).join('');
+  const refsHTML = (day.refs || []).map(r => `
+    <div class="ref-item">
+      <span class="ref-icon">${r.icon}</span>
+      <span class="ref-text">
+        <span class="ref-title">${r.title}</span>
+        <span class="ref-type">${r.type}</span>
+      </span>
+    </div>
+  `).join('');
+
+  container.innerHTML = `
+    <div class="day-view visible">
+      <div class="day-breadcrumb">
+        Month ${month.id} / ${month.title} &nbsp;›&nbsp;
+        <span>Week ${week.id}: ${week.title}</span> &nbsp;›&nbsp; Day ${day.day}
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width:${Math.min(progress,100)}%"></div>
+      </div>
+      <div class="day-header">
+        <div class="day-number-badge ${typeClass[day.type]}">${typeIcon[day.type]} Day ${day.day} · ${typeLabel[day.type]}</div>
+        <div class="day-title">${day.title}</div>
+        <div class="day-subtitle">${day.subtitle}</div>
+        <div class="day-tags">
+          <span class="dtag ${typeClass[day.type]}">${typeLabel[day.type]}</span>
+          <span class="dtag" style="background:rgba(255,255,255,0.04);border-color:var(--border);color:var(--text2)">Month ${month.id}</span>
+          <span class="dtag" style="background:rgba(255,255,255,0.04);border-color:var(--border);color:var(--text2)">Week ${week.id}</span>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-label"><span class="icon" style="background:rgba(91,156,246,0.1)">📚</span> What You'll Learn</div>
+        <p>${day.learn}</p>
+        ${conceptsHTML}
+      </div>
+
+      <div class="task-box">
+        <div class="task-label">✅ Today's Action Items</div>
+        <ul>${tasksHTML}</ul>
+      </div>
+
+      <div class="spicy-tip">
+        <div class="spicy-header">
+          <span class="spicy-badge">🌶️ Spicy Insider Tip</span>
+        </div>
+        <p>${day.spicy}</p>
+      </div>
+
+      <div class="section-card">
+        <div class="section-label"><span class="icon" style="background:rgba(45,224,192,0.1)">🔗</span> Best References</div>
+        <div class="refs-grid">${refsHTML}</div>
+      </div>
+
+      <div class="day-nav">
+        ${prev ? `<button class="nav-btn" onclick="showDay(${prev})"><span class="nav-label">← Previous</span>Day ${prev}</button>` : '<div></div>'}
+        ${next ? `<button class="nav-btn" onclick="showDay(${next})"><span class="nav-label">Next →</span>Day ${next}</button>` : '<div></div>'}
+      </div>
+    </div>
+  `;
+  document.getElementById('mainContent').scrollTop = 0;
+}
+
+function filterDays(query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll('.day-btn').forEach(btn => {
+    btn.style.display = (!q || btn.textContent.toLowerCase().includes(q)) ? 'flex' : 'none';
+  });
+  if (q) {
+    document.querySelectorAll('.month-weeks').forEach(mw => mw.classList.add('open'));
+    document.querySelectorAll('.week-days').forEach(wd => wd.classList.add('open'));
+  }
+}
+
+buildSidebar();
+</script>
+</body>
+</html>
